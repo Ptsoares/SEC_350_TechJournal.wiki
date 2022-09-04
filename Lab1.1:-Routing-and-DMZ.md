@@ -71,7 +71,50 @@ followed by `commit` and `save` will delete an interface.
 Note that adding an address will simply append the address to the existing list and not overwrite an existing address. You will need to manually delete existing addresses. If there are any errors in the entry (ex. an interface description was added to an interface that doesn't exist), you'll need to discard the bad commit in order to save other changes. 
  
 ### Configuring gateway and DNS 
-
+*NEED TO RE-WRITE ☹️*
+## Configuring httpd on web01
+Update packages:
+```
+yum -y update
+```
+Install Apache:
+```
+yum install httpd
+```
+Start and enable automatic start on boot:
+```
+systemctl start httpd
+```
+```
+systemctl enable httpd
+```
+Confirm the status of Apache:
+```
+systemctl status httpd
+```
+## Configuring firewall on web01
+Allow HTTP and HTTPS traffic permanently (since CentOS 7 blocks Apache by default):
+```
+firewall-cmd --zone=public --permanent --add-service=http
+```
+```
+firewall-cmd --zone=public --permanent --add-service=https
+```
+Reload the firewall to apply changes:
+```
+firewall-cmd --reload
+```
+```
+firewall-cmd --list-all
+```
+The command above will list allowed/active services. 
+## Testing httpd on web01 from rw01 
+### Adding a static route
+Adding a static route will tell any address in the DMZ to route via the firewall's WAN interface: Anything in 172.16.50.0/29 will pass through the 10.0.17.XXX router 
+ 
+To do this, go to rw01: 
+ 
+Select the network settings, then the IPv4 tab, and click the button called "routes". Click "Add" and type in the network address (172.16.50.0 in this case). Add the netmask (255.255.255.248 is the netmask for /29), and include the WAN gateway (in this example it was 10.0.17.XXX). Then select "OK" and make sure to restart the network in order to apply changes.
 # Problems and Troubleshooting 
-
+I was having trouble establishing an internet connection on my boxes that were part of the DMZ. Looking back on the earlier parts of the lab, I realized that the subnet was set incorrectly (it was set to /24 not /29) on vyOS even though it was correct on the other VMs. Ultimately this provided me with internet connectivity, but didn't resolve the hostname resolution issue. After looking through `nmtui` I'd forgotten to change the IPv4 designation from "Automatic" to "Manual"
 # Tech Journal Questions 
