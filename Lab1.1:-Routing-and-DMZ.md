@@ -71,7 +71,96 @@ followed by `commit` and `save` will delete an interface.
 Note that adding an address will simply append the address to the existing list and not overwrite an existing address. You will need to manually delete existing addresses. If there are any errors in the entry (ex. an interface description was added to an interface that doesn't exist), you'll need to discard the bad commit in order to save other changes. 
  
 ### Configuring gateway and DNS 
-*NEED TO RE-WRITE ☹️*
+The default gateway and DNS server for the firewall (fw01) needs to be set in order to connect out to the internet:
+```
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+```
+```
+set system name-server 10.0.17.2
+```
+```
+commit
+```
+```
+save
+```
+Rebooting the servers can ensure that changes are applied prior to testing internet connectivity
+## Configuring web01
+Start by ensuring web01 is connected to the DMZ network adapter.
+ 
+Once that is set, use `nmtui` to configure the network settings and change the hostname. Remember that the IP address needs to have the subnet appended to it with a "/" and in this case it's on the DMZ, so use /29 instead of /24. The default gateway and DNS server should both be set to the DMZ interface on fw01 (in this case, 172.16.50.2). Recall that the IPv4 setting needs to be changed to "manual" and IPv6 should be set to "disabled". The hostname should be "web01-[yourname]". 
+ 
+Once again, use `passwd` to change the default passwords for the common accounts, and create a sudo user for this box.
+## Configuring fw01 for NAT and DNS Forwarding on fw01
+```
+configure
+```
+```
+set nat source rule 10 description "NAT FROM DMZ to WAN"
+```
+```
+set nat source rule 10 outbound-interface eth0
+```
+```
+set nat source rule 10 source address 172.16.50.0/29
+```
+```
+set nat source rule 10 translation address masquerade
+```
+```
+commit
+```
+```
+save
+```
+Check to see that the rule has applied: 
+``` 
+show nat source rule 10
+```
+### DNS Forwarding on fw01
+Tell fw01 to forward DNS requests from the DMZ interface:
+```
+set service dns forwarding listen-address 172.16.50.2
+```
+```
+set service dns forwarding allow-from 172.16.50.0/29
+```
+```
+set service dns forwarding system
+```
+```
+commit
+```
+```
+save
+```
+Use `systemctl` to restart the network and check to see that changes were applied-- it should be possible to ping out to google via both IP and hostname:
+```
+ping 8.8.8.8
+```
+```
+ping -c1 google.com
+```
+## Configuring log01
+log01 needs to initially be on the DMZ network, later it'll be segmented.
+ 
+Use `nmtui` again to set the hostname, IP, default gateway, etc. The IP should be: `172.16.50.5` 
+ 
+Create another sudo user for this box using:
+```
+useradd [username]
+```
+```
+passwd [username]
+```
+Add them to the sudo group:
+```
+usermod -aG wheel [username]
+```
+Confirm they are now part of the sudo group:
+```
+id [username]
+```
 ## Configuring httpd on web01
 Update packages:
 ```
