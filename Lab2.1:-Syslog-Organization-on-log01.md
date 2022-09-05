@@ -50,14 +50,23 @@ Restart network for testing purposes:
 ```
 systemctl restart network
 ```
-Test ping to check for internet access:
+Test ping to check for internet access (on mgmt01):
 ```
 ping 8.8.8.8
 ```
 ```
 ping -c1 google.com
 ```
-If properly configured, this should return packets successfully.
+If properly configured, this should return packets successfully when pinging from mgmt01 out to the internet. 
+## Add sudo user to mgmt01 
+On mgmt01, make sure to add a sudo user and change the default password of any default accounts. Use `sudo -i` to elevate privileges and create a new user. You'll be prompted to enter and confirm a password immediately after adding the user.
+ 
+Note that ubuntu uses different syntax for adding a sudo user than CentOS!!
+```
+usermod -aG sudo [username]
+``` 
+## Install Chrome Remote Desktop on mgmt01
+
 # Useful Commands and Instructions 
 
 # Problems and Troubleshooting 
