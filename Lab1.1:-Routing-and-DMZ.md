@@ -114,7 +114,68 @@ Adding a static route will tell any address in the DMZ to route via the firewall
  
 To do this, go to rw01: 
  
-Select the network settings, then the IPv4 tab, and click the button called "routes". Click "Add" and type in the network address (172.16.50.0 in this case). Add the netmask (255.255.255.248 is the netmask for /29), and include the WAN gateway (in this example it was 10.0.17.XXX). Then select "OK" and make sure to restart the network in order to apply changes.
+Select the network settings, then the IPv4 tab, and click the button called "routes". Click "Add" and type in the network address (172.16.50.0 in this case). Add the netmask (255.255.255.248 is the netmask for /29), and include the WAN gateway (in this example it was 10.0.17.XXX). Then select "OK" and make sure to restart the network in order to apply changes. 
+ 
+## Configuring rsyslog on log01
+### Firewall
+Use `firewall-cmd` to allow UDP 514 and TCP 514 permanently:
+```
+firewall-cmd --zone=public --permanent --add-port=514/tcp
+```
+```
+firewall-cmd --zone=public --permanent --add-port=514/udp
+```
+```
+firewall-cmd --reload
+```
+Check to ensure the ports are open:
+```
+firewall-cmd --list-all
+```
+### Modify the `/etc/rsyslog.conf` file:
+Change the file formatting to reflect the following (uncomment the variables below):
+```
+# Provides UDP syslog reception
+$ModLoad imudp
+$UDPServerRun 514
+
+# Provides TCP syslog reception
+$ModLoad imtcp
+$InputTCPServerRun 514
+```
+Restart rsyslog to apply changes:
+```
+systemctl restart rsyslog
+```
+Look for evidence that rsyslog is listening to the appropriate ports:
+```
+netstat -tupan | grep 514
+```
+## Configuring rsyslog client on web01
+cd into the rsyslog directory:
+```
+cd /etc/rsyslog.d
+```
+Create the file:
+```
+vi sec350.conf
+```
+Within the file, input:
+```
+user.notice @[IP of syslog server]
+```
+### Test rsyslog messaging from web01 to log01
+Use log01 to monitor:
+```
+sudo tail -f /var/log/messages
+```
+Change over to web01 and use the logger to send a syslog message:
+```
+logger -t test TESTFROMWEB01TOLOG01
+```
+Back on log01 you should see the message populated at the bottom of the log.
 # Problems and Troubleshooting 
-I was having trouble establishing an internet connection on my boxes that were part of the DMZ. Looking back on the earlier parts of the lab, I realized that the subnet was set incorrectly (it was set to /24 not /29) on vyOS even though it was correct on the other VMs. Ultimately this provided me with internet connectivity, but didn't resolve the hostname resolution issue. After looking through `nmtui` I'd forgotten to change the IPv4 designation from "Automatic" to "Manual"
+I was having trouble establishing an internet connection on my boxes that were part of the DMZ. Looking back on the earlier parts of the lab, I realized that the subnet was set incorrectly (it was set to /24 not /29) on vyOS even though it was correct on the other VMs. Ultimately this provided me with internet connectivity, but didn't resolve the hostname resolution issue. After looking through `nmtui` I'd forgotten to change the IPv4 designation from "Automatic" to "Manual". Once again big problems occurred due to minor mistakes!
 # Tech Journal Questions 
+* Include a VYOS journal entry
+* Include a syslog journal entry
