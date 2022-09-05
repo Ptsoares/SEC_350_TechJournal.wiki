@@ -66,7 +66,22 @@ Note that ubuntu uses different syntax for adding a sudo user than CentOS!!
 usermod -aG sudo [username]
 ``` 
 ## Install Chrome Remote Desktop on mgmt01
-
+Search for Google Chrome on your GUI-- it should already be installed. Launch Chrome and sign-in to your Google account. 
+ 
+Go to the Chrome Web Store and find the remote desktop extension. "Add to Chrome". 
+ 
+Install the Chrome remote desktop package in the terminal emulator:
+```
+wget https://dl.google.com/linux/direct/chrome-remote-desktop_current_amd64.deb -P /tmp
+```
+```
+apt install /tmp/chrome-remote-desktop_current_amd64.deb
+```
+Once this is complete, navigate to the Chrome window and click on the extension. Select "Turn On", and enter a hostname (it should already be populated). Set a six digit PIN for accessing remotely. Click **Start**. The machine should populate itself! 
+ 
+[Reference Source](https://www.helpwire.app/blog/chrome-remote-desktop-linux/#:~:text=Go%20to%20the%20Chrome%20web,to%20the%20search%20address%20bar.&text=Enable%20remote%20desktop%20connections%20by,extension%20and%20clicking%20Turn%20on.) 
+ 
+Once Chrome Remote Desktop is set up, **make sure to sign out of your account in the VM and close the window** before attempting to remote in from outside of vcenter. This is a reoccurring issue with Linux boxes, it doesn't happen to Windows boxes. If you start the extension outside of vcenter, click on the new box, and enter your PIN, it should be possible to access the box remotely!
 # Useful Commands and Instructions 
 
 # Problems and Troubleshooting 
