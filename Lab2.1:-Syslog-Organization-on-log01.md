@@ -144,7 +144,35 @@ Restart the rsyslog servive on web01:
 systemctl restart rsyslog
 ``` 
 In order to verify that this configuration change is working as expected, complete the next subsection.
-
+### mgmt01->ssh->web01 
+The goal of this section is to ssh into web01 from mgmt01, and intentionally enter the wrong password in order to generate a login error in the logging system. 
+```
+ssh [USERNAME]@172.16.50.3
+```
+Make sure you enter the wrong password once or twice first. 
+ 
+From mgmt01, ssh into log01 and locate the sshd log file, it should be somewhere similar to:
+```
+/var/log/remote-syslog/web01/2022.09.11.sshd.log
+```
+When someone `cat`s the file, it should show a "failed password for [USERNAME]" message in the log. 
+## fw01: Logging Authorization Events
+The purpose of this section is to adjust the vyos configuration and have it send authentication messages from fw01 to log01. Eventually the excess authentication messages will be filtered out. 
+ 
+### How to change the default password in vyOS  
+[Reference](https://support.vyos.io/en/kb/articles/set-change-the-password-of-a-user)
+```
+configure
+```
+```
+set system login user [USERNAME] authentication plaintext-password [PASSWORD]
+```
+```
+commit
+```
+```
+save
+```
 
 # Useful Commands and Instructions 
 
