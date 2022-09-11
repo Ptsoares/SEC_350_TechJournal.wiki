@@ -1,4 +1,6 @@
-# Lab Summary 
+# Lab Summary  
+The goal of this lab is to set up a remote management console and configure some of the logging aspects of the network. 
+# Useful Commands and Instructions
 ## Configuring **mgmt01**
 Start by ensuring the network adapter is set to the LAN: The purpose of this machine is to copy and paste to your internal systems to include vyos
  
@@ -173,8 +175,20 @@ commit
 ```
 save
 ```
-
-# Useful Commands and Instructions 
+### Adjust the vyos configuration to send authentication messages from fw01 to log01
+```
+configure
+```
+```
+set system syslog host 172.16.50.5 facility authpriv level info
+```
+```
+commit
+```
+```
+save
+``` 
+Exit out until you are prompted to login again in vyOS. When logging in, fw01 should send an event log to log01. As with the mgmt01 situation, make sure to make an error when logging in to confirm that the logging system is picking up on this. 
 
 # Problems and Troubleshooting 
 
