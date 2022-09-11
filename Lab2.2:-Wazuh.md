@@ -36,5 +36,5 @@ Run the following to confirm that all of the ports have been added successfully:
 firewall-cmd --list-all
 ```
 # Problems and Troubleshooting 
-
+After running the `curl` and configuring `firewall-cmd`, I was unable to access the web interface for Wazuh through mgmt01. I checked to ensure that there was internet connection on mgmt01, and I went through a series of checks to ensure that the necessary ports were opened and persistent on log01. The Ubuntu box didn't have ufw active (checked using `sudo ufw status`), and rebooting each box in case changes weren't applied didn't work either. 
 # Tech Journal Questions 
