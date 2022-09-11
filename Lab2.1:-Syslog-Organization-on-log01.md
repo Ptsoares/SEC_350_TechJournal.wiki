@@ -189,7 +189,17 @@ commit
 save
 ``` 
 Exit out until you are prompted to login again in vyOS. When logging in, fw01 should send an event log to log01. As with the mgmt01 situation, make sure to make an error when logging in to confirm that the logging system is picking up on this. 
-
+### Check logs on log01
+Install the tree package:
+```
+yum install tree
+```
+Show a directory tree of the remote-syslog, and then present the failed logon attempts from fw01:
+```
+tree /var/log/remote-syslog/
+```
+```
+cat [SERVERNAME]/2022.09.11.sshd.log
+```
 # Problems and Troubleshooting 
-
-# Tech Journal Questions 
+Most of the issues that I encountered while performing this lab had to do with typos-- it's very important to double or even triple-check your config files, in case you mistyped a word or hit the wrong key.
