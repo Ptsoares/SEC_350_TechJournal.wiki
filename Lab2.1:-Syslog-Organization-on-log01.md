@@ -81,7 +81,71 @@ Once this is complete, navigate to the Chrome window and click on the extension.
  
 [Reference Source](https://www.helpwire.app/blog/chrome-remote-desktop-linux/#:~:text=Go%20to%20the%20Chrome%20web,to%20the%20search%20address%20bar.&text=Enable%20remote%20desktop%20connections%20by,extension%20and%20clicking%20Turn%20on.) 
  
-Once Chrome Remote Desktop is set up, **make sure to sign out of your account in the VM and close the window** before attempting to remote in from outside of vcenter. This is a reoccurring issue with Linux boxes, it doesn't happen to Windows boxes. If you start the extension outside of vcenter, click on the new box, and enter your PIN, it should be possible to access the box remotely!
+Once Chrome Remote Desktop is set up, **make sure to sign out of your account in the VM and close the window** before attempting to remote in from outside of vcenter. This is a re-occurring issue with Linux boxes, it doesn't happen to Windows boxes. If you start the extension outside of vcenter, click on the new box, and enter your PIN, it should be possible to access the box remotely! 
+ 
+## Log organization on log01 (Storing logs in a directory hierarchy)
+**Before editing the rsyslog file make sure you're root or have sudo privileges to edit the file**
+Navigate to `/etc/rsyslog.conf` and re-comment the four variables (for TCP and UDP syslog reception), it should look like this:
+```
+# Provides UDP syslog reception
+#$ModLoad imudp
+#$UDPServerRun 514
+
+# Provides TCP syslog reception
+#$ModLoad imtcp
+#$InputTCPServerRun 514
+```  
+When in vim, make sure to write and quit (`:wq`) out of the file editor after using `i` to enter insert mode and comment out the necessary lines. 
+ 
+This process occurred so that a new configuration file can be used, thus undoing previous config actions is necessary. 
+ 
+### Custom rsyslog drop in file 
+Change into the proper directory: 
+```
+cd /etc/rsyslog.d
+``` 
+Use `wget` to access a GitHub file that contains the config file contents.
+```
+wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+``` 
+`cat` the file to confirm the content is correct.
+```
+cat 03-sec350.conf
+``` 
+### Restart rsyslog and test
+```
+systemctl restart rsyslog
+```
+Once this has completed, go onto the webserver (web01) and run:
+```
+logger -t test Testing from web01- custom rsyslog configuration
+```
+Then, back on the log server (log01), enter the following. There should be a result now that we've generated a log in the test file:
+```
+ls -lR --color /var/log/remote-syslog/
+``` 
+If the result is there, `cat` the log file and use tab completion to fill out the file path:
+```
+cat /var/log/remote-syslog/[WEBSERVER HOSTNAME]/2022.09.11.SEC350.log
+```
+_note that "2022.09.11" should be replaced with the applicable date_ 
+ 
+This should return the message written on web01, demonstrating that the logging system is working. 
+## web01: Logging Authorization Events 
+The next task is to modify the rsyslog client config on the web server so authentication events are forwarded to the log server. 
+ 
+Navigate to `/etc/rsyslog.d/sec350.conf` on web01, and edit the file to reflect the following:
+```
+user notice @172.16.50.5
+authpriv.* @172.16.50.5
+``` 
+Restart the rsyslog servive on web01:
+```
+systemctl restart rsyslog
+``` 
+In order to verify that this configuration change is working as expected, complete the next subsection.
+
+
 # Useful Commands and Instructions 
 
 # Problems and Troubleshooting 
