@@ -1,7 +1,7 @@
 # Lab Summary 
 The goal of this lab is to install, configure, and test the operation of Wazuh.
 # Useful Commands and Instructions 
-Single node installation:
+## Single node installation of Wazuh:
 ```
 curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
 ```
@@ -30,6 +30,10 @@ firewall-cmd --add-port=443/tcp --permanent --zone=public
 Then reload the firewall to apply changes.
 ```
 firewall-cmd --reload
+```
+Run the following to confirm that all of the ports have been added successfully:
+```
+firewall-cmd --list-all
 ```
 # Problems and Troubleshooting 
 
