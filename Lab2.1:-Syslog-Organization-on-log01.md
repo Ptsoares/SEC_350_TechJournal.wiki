@@ -202,4 +202,6 @@ tree /var/log/remote-syslog/
 cat [SERVERNAME]/2022.09.11.sshd.log
 ```
 # Problems and Troubleshooting 
-Most of the issues that I encountered while performing this lab had to do with typos-- it's very important to double or even triple-check your config files, in case you mistyped a word or hit the wrong key.
+Most of the issues that I encountered while performing this lab had to do with typos-- it's very important to double or even triple-check your config files, in case you mistyped a word or hit the wrong key. 
+ 
+**Note that passwords with a "$" symbol can prevent access to the firewall, don't advise using them unless escape characters are used**
