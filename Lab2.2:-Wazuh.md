@@ -103,6 +103,6 @@ sudo systemtctl enable wazuh-agent
 ```
 sudo systemctl start wazuh-agent
 ```
-
+On mgmt01, there should be a new agent that has populated. When you click on the agent, you can find the security events associated with the machine. Make sure to refresh if testing in real time!
 # Problems and Troubleshooting 
 After running the `curl` and configuring `firewall-cmd`, I was unable to access the web interface for Wazuh through mgmt01. I checked to ensure that there was internet connection on mgmt01, and I went through a series of checks to ensure that the necessary ports were opened and persistent on log01. The Ubuntu box didn't have ufw active (checked using `sudo ufw status`), and rebooting each box in case changes weren't applied didn't work either. `traceroute` and `ping`s returned positive results, meaning that I had a connection to the target IP from mgmt01. I installed WireShark to examine the network traffic, and it reflected the browser issue. Ultimately the problem was that Google Chrome doesn't automatically use HTTPS, so when I prepended "https://" to the desired IP I was able to successfully connect.
