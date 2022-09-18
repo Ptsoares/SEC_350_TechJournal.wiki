@@ -147,7 +147,47 @@ Change the hostname, add an administrative user, and then network the box (refer
 **DNS:  172.16.200.2** 
 
 ## RIP on fw01 and fw-mgmt
-
+Using RIP routing, it will allow fw01 and fw-mgmt to know of each other's networks. 
+ 
+Starting with **fw01**, enable RIP on the LAN and advertise the DMZ:
+```
+set protocols rip interface eth2
+```
+```
+set protocols rip network 172.16.50.0/29
+```
+Now, on **fw-mgmt**, enable RIP on the LAN and advertise MGMT:
+```
+set protocols rip interface eth0
+```
+```
+set protocols rip network 172.16.200.0/28
+```
+The next step is to set up NAT from MGMT to WAN on **fw01**:
+```
+configure
+```
+```
+set nat source rule 20 description "NAT FROM MGMT to WAN"
+```
+```
+set nat source rule 20 outbound-interface eth0
+```
+```
+set nat source rule 20 source address 172.16.200.0/28
+```
+```
+set nat source rule 20 translation address masquerade
+```
+```
+commit
+```
+```
+save
+```
+```
+exit
+```
 # Problems and Troubleshooting 
 I accidentally set up NAT for fw-mgmt in the lab, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
 # Tech Journal Questions 
