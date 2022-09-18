@@ -23,7 +23,7 @@ The management firewall will further segment the network, protecting the adminis
  
 Start by setting the network adapters 1 and 2 to the **LAN and MGMT networks, respectively**. 
  
-Login with default credentials, change the default password, and set descriptions for each interface as well as adding the interface addresses (Notes on this can be found in the first VyOS configuration earlier in this course, but use the following addresses):
+Login with default credentials, change the default password, and set descriptions for each interface as well as adding the interface addresses (Notes on this can be found in the first VyOS configuration earlier in this course, but use the following addresses, and don't set up NAT):
 ```
 Interface    IP Address      Description
 ---------    ----------      -----------
@@ -32,7 +32,7 @@ eth1         172.16.200.2/28 SEC350-MGMT
 lo           127.0.0.1/8
 ``` 
 Also note that the gateway next-hop should be set to fw01's LAN interface address, and dns forwarding needs to also be set appropriately so that traffic is allowed from the mgmt subnet and interface. 
-### Step-by-step on VyOS
+## Step-by-step on VyOS
 ### Assign network adapters
 Vital: The first network adapter should be set to the LAN and the second network adapter should be set to the MGMT. 
  
@@ -114,32 +114,7 @@ commit
 save
 ```
 Rebooting the servers can ensure that changes are applied prior to testing internet connectivity
-### Configuring fw-mgmt for NAT and DNS Forwarding on fw-mgmt
-```
-configure
-```
-```
-set nat source rule 20 description "NAT FROM MGMT to LAN"
-```
-```
-set nat source rule 20 outbound-interface eth0
-```
-```
-set nat source rule 20 source address 172.16.200.0/28
-```
-```
-set nat source rule 20 translation address masquerade
-```
-```
-commit
-```
-```
-save
-```
-Check to see that the rule has applied: 
-``` 
-show nat source rule 20
-```
+
 ### DNS Forwarding on fw-mgmt
 Tell fw-mgmt to forward DNS requests from the MGMT interface:
 ```
@@ -157,13 +132,7 @@ commit
 ```
 save
 ```
-Use `reboot` after exiting out of the configuration mode to restart the network and check to see that changes were applied-- it should be possible to ping out to google via both IP and hostname:
-```
-ping 8.8.8.8
-```
-```
-ping -c1 google.com
-```
+Use `reboot` after exiting out of the configuration mode to restart the network.
 # Problems and Troubleshooting 
-
+I accidentally set up NAT for fw-mgmt in the lab, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
 # Tech Journal Questions 
