@@ -231,6 +231,9 @@ commit
 ```
 save
 ``` 
+## Logging
+Reconfigure web01 to send logs to wazuh on log01's new IP.
+This should've already been completed earlier in the lab, so long as the relevant pointers to the new log01 IP was updated.
 ### Testing
 It's a good idea to test your systems and ensure that everything is running as intended.
  
@@ -242,7 +245,12 @@ On log01, you should be able to locate this test log from the logger with:
 ```
 tail *.test.log
 ```
+This is achieved by navigating to `/var/log/remote-syslog/web01-[YOUR_NAME]` as root user.
 
 # Problems and Troubleshooting 
-I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
-# Tech Journal Questions 
+I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead. 
+ 
+When looking to output the relevant commands for firewall configuration in a VyOS box, make sure to exit out of configure mode prior to running the following command:
+```
+show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"
+```
