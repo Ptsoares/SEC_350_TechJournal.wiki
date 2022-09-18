@@ -157,7 +157,7 @@ commit
 ```
 save
 ```
-Use `systemctl` to restart the network and check to see that changes were applied-- it should be possible to ping out to google via both IP and hostname:
+Use `reboot` after exiting out of the configuration mode to restart the network and check to see that changes were applied-- it should be possible to ping out to google via both IP and hostname:
 ```
 ping 8.8.8.8
 ```
