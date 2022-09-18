@@ -231,6 +231,17 @@ commit
 ```
 save
 ``` 
+### Testing
+It's a good idea to test your systems and ensure that everything is running as intended.
+ 
+Use logger to check if log01 is receiving logs from web01:
+```
+logger -t test "This is a test message to log01 on the management network"
+``` 
+On log01, you should be able to locate this test log from the logger with:
+```
+tail *.test.log
+```
 
 # Problems and Troubleshooting 
 I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
