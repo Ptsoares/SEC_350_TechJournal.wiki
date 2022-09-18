@@ -190,12 +190,14 @@ exit
 ```
 ## Moving log01 (again)
 Now it's time to move log01 onto the MGMT network and off of the LAN. This is going to break a lot of things, and it's important to consider all of the places where a log01 IP address has been used in configuration. 
+ 
+Change the network adapter for log01 from LAN to MGMT. Use `nmtui` to edit the IP, gateway and DNS address of log01 so that it resides in the MGMT network. Reboot the machine or deactivate and reactivate the interface.
 
 Starting points: fw01 and web01 have syslog configs that point to an old log01 IP, therefore those need to be updated. Wazuh cannot run correctly until the ossec.conf file is modified (the server address needs to be changed to reflect the new IP). 
 ### Updating web01
-Navigate to the ossec.conf file and modify the server address. Restart the wazuh-agent service.
+Navigate to the ossec.conf file as root user and modify the server address. Restart the wazuh-agent service.
 ```
-vi /var/ossec/ossec.conf
+vi /var/ossec/etc/ossec.conf
 ```
 Locate the server address, and update it. 
 ```
@@ -211,7 +213,7 @@ Change the IP on both lines and `:wq` out of it once finished.
 configure
 ```
 ```
-delete system syslog host 172.16.50.5
+delete system syslog host 172.16.150.5
 ```
 ```
 commit
