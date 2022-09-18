@@ -132,7 +132,19 @@ commit
 ```
 save
 ```
-Use `reboot` after exiting out of the configuration mode to restart the network.
+Use `reboot` after exiting out of the configuration mode to restart the network. 
+## Configuring mgmt02
+Start by assigning mgmt02 to the MGMT network adapter. 
+ 
+Change the hostname, add an administrative user, and then network the box (refer to the instructions for wks01 earlier). In this case, use the following network information:
+ 
+**IP Address:  172.16.200.11**
+**Netmask:  255.255.255.240**
+**Gateway:  172.16.200.2**
+**DNS:  172.16.200.2**
+
+## RIP on fw01 and fw-mgmt
+
 # Problems and Troubleshooting 
 I accidentally set up NAT for fw-mgmt in the lab, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
 # Tech Journal Questions 
