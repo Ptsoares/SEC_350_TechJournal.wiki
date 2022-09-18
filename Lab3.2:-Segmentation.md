@@ -189,5 +189,5 @@ save
 exit
 ```
 # Problems and Troubleshooting 
-I accidentally set up NAT for fw-mgmt in the lab, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
+I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
 # Tech Journal Questions 
