@@ -188,6 +188,46 @@ save
 ```
 exit
 ```
+## Moving log01 (again)
+Now it's time to move log01 onto the MGMT network and off of the LAN. This is going to break a lot of things, and it's important to consider all of the places where a log01 IP address has been used in configuration. 
+
+Starting points: fw01 and web01 have syslog configs that point to an old log01 IP, therefore those need to be updated. Wazuh cannot run correctly until the ossec.conf file is modified (the server address needs to be changed to reflect the new IP). 
+### Updating web01
+Navigate to the ossec.conf file and modify the server address. Restart the wazuh-agent service.
+```
+vi /var/ossec/ossec.conf
+```
+Locate the server address, and update it. 
+```
+systemctl restart wazuh-agent
+```
+Navigate to the drop-in file and update the IP address:
+```
+vi /etc/rsyslog.d/sec350.conf
+```
+Change the IP on both lines and `:wq` out of it once finished.
+### updating fw01
+```
+configure
+```
+```
+delete system syslog host 172.16.50.5
+```
+```
+commit
+```
+```
+save
+```
+```
+set system syslog host 172.16.200.10 facility authpriv level info
+```
+```
+commit
+```
+```
+save
+```
 # Problems and Troubleshooting 
 I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
 # Tech Journal Questions 
