@@ -208,7 +208,8 @@ Navigate to the drop-in file and update the IP address:
 vi /etc/rsyslog.d/sec350.conf
 ```
 Change the IP on both lines and `:wq` out of it once finished.
-### updating fw01
+### updating fw01 
+syslog settings need to be updated so that fw01 sends logs to the correct IP:
 ```
 configure
 ```
@@ -229,7 +230,8 @@ commit
 ```
 ```
 save
-```
+``` 
+
 # Problems and Troubleshooting 
 I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `del nat source rule 20` in order to delete the configuration so that RIP could be used instead.
 # Tech Journal Questions 
