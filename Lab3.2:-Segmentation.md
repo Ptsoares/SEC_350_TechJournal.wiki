@@ -253,4 +253,5 @@ I accidentally set up NAT for fw-mgmt in the lab incorrectly, so I had to use `d
 When looking to output the relevant commands for firewall configuration in a VyOS box, make sure to exit out of configure mode prior to running the following command:
 ```
 show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"
-```
+``` 
+See the code for firewall configuration up to week 3 in the code section under the titles "[fw-mgmt.config.week3.txt](https://github.com/Ptsoares/SEC_350_TechJournal/blob/main/fw-mgmt.config.week3.txt)" and "[fw01.config.week3.txt](https://github.com/Ptsoares/SEC_350_TechJournal/blob/main/fw01.config.week3.txt)"
