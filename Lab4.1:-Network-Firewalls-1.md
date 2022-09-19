@@ -5,7 +5,11 @@ The goal of this lab is to manage the network traffic between the WAN, LAN, DMZ,
 ### Networking check-up
 1. Ping web01 from rw01
 2. rw01 can browse to web01
-3. web01 can ping wks01 (Check Windows firewall rules on ICMP!)
+3. web01 can ping wks01 
+Consider using the following to open up traffic:
+```
+netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow
+```
 4. web01 can ping log01
 5. log01 can ping wks01
 6. log01 can ping web01
