@@ -6,6 +6,7 @@ The goal of this lab is to manage the network traffic between the WAN, LAN, DMZ,
 1. Ping web01 from rw01
 2. rw01 can browse to web01
 3. web01 can ping wks01 
+ 
 Consider using the following to open up traffic:
 ```
 netsh advfirewall firewall add rule name="ICMP Allow incoming V4 echo request" protocol=icmpv4:8,any dir=in action=allow
