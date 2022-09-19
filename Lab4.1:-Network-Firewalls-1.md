@@ -25,8 +25,51 @@ add system image https://s3-us.vyos.io/rolling/current/vyos-1.4-rolling-20220913
 ``` 
 Follow all of the defaults for installation, and then reboot VyOS. (Don't forget this needs to happen on **both** firewalls.
 ## Configuring fw01
+Link the firewall zones to interfaces:
+```
+set zone-policy zone WAN interface eth0
+```
+```
+set zone-policy zone DMZ interface eth1
+```
+```
+set zone-policy zone LAN interface eth2
+```
 ## Configuring Default Drop Rules Across fw01
 ### WAN and DMZ
+Establish the following drop rules:
+```
+set firewall name WAN-to-DMZ default-action drop
+```
+```
+set firewall name WAN-to-DMZ enable-default-log
+```
+```
+set firewall name DMZ-to-WAN default-action drop
+```
+```
+set firewall name DMZ-to-WAN enable-default-log
+```
+```
+set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ
+```
+```
+set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN
+```
+```
+commit
+```
+```
+save
+``` 
+Do a quick test and check to see if pinging web01 from rw01 fails, it should.
+ 
+The following command is used to monitor firewall logs:
+```
+tail -f /var/log/messages | grep WAN
+``` 
+If an attempted connection is made again, you should see the DPT (Destination Port) and DST (Destination Address) in the logs. This means that the default drop rule for WANT-to-DMZ via eth0 has been established. 
+**STOPPED WORK AT DELIVERABLE 1**
 ### Allowing Established Connections back out again
 ### DMZ and LAN Traffic
 ### DMZ-to-LAN
