@@ -68,7 +68,7 @@ The following command is used to monitor firewall logs:
 ```
 tail -f /var/log/messages | grep WAN
 ``` 
-If an attempted connection is made again, you should see the DPT (Destination Port) and DST (Destination Address) in the logs. This means that the default drop rule for WANT-to-DMZ via eth0 has been established. 
+If an attempted connection is made again, you should see the DPT (Destination Port) and DST (Destination Address) in the logs. This means that the default drop rule for WAN-to-DMZ via eth0 has been established. 
 **STOPPED WORK AT DELIVERABLE 1**
 ### Allowing Established Connections back out again
 ### DMZ and LAN Traffic
