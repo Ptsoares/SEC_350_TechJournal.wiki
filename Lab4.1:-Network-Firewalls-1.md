@@ -244,8 +244,39 @@ commit
 ```
 save
 ```
+The configuration should look like this after: 
 
-### WAN-to-LAN
+![screenshot07_09_24_2022](https://user-images.githubusercontent.com/71037439/192110307-045a4b30-3521-4433-9566-df32fc8404b1.PNG) 
+ 
+This is great for sending information one direction, but we still need to be able to receive information in order to have a complete connection:
+### WAN-to-LAN 
+```
+configure
+```
+```
+set firewall name WAN-to-LAN default-action drop
+```
+```
+set firewall name WAN-to-LAN enable-default-log
+```
+```
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+```
+```
+commit
+```
+```
+save
+```
+```
+set firewall name WAN-to-LAN rule 1 action accept
+```
+```
+commit
+```
+```
+save
+```
 ### DMZ-to-LAN Continued
 ## Configuring fw-mgmt
 ### Create LAN and MGMT Zones on fw-mgmt
