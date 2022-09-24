@@ -331,13 +331,77 @@ save
 ## Configuring fw-mgmt 
 Prior to starting this section, you should be able to do the following:
 1. mgmt01 should be able to ping log01
-2. mgmt01 should be able to browse to wazuh on log01 
- 
+2. You should be able to browse to Wazuh on mgmt01 
 ### Create LAN and MGMT Zones on fw-mgmt
+Create the firewall zones, assign the proper interfaces:
+```
+configure
+```
+```
+set firewall name LAN-to-MGMT default-action drop
+```
+```
+set firewall name LAN-to-MGMT enable-default-log
+```
+```
+set firewall name MGMT-to-LAN default-action drop
+```
+```
+set firewall name MGMT-to-LAN enable-default-log
+```
+```
+set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
+```
+```
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+```
+```
+commit
+```
+```
+save
+```
+### LAN-to-MGMT 
+Allows 514/udp to from LAN to log01:
 
-### LAN-to-MGMT
-### MGMT-to-LAN
+Allows 1514/tcp to from LAN to log01:
+
+Allots 443/tcp from mgmt01 on LAN to log01:
+
+Allows all ICMP to log01 from LAN:
+
+Allows established traffic back through the related firewall:
+```
+set firewall name LAN-to-MGMT rule 1 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 1 state established enable
+```
+```
+commit
+```
+```
+save
+```
+### MGMT-to-LAN 
+Configure the firewall so that it Allows MGMT to initiate any connection (very much like the LAN-TO-WAN firewall):
+```
+configure
+```
+```
+set firewall name MGMT-to-LAN rule 1 action accept
+```
+```
+commit
+```
+```
+save
+```
 # Problems and Troubleshooting 
-
+When I was initially setting up the firewall rules, instead of accounting for all established return traffic I just had the specific port number for the service listed. This was an issue since it was an ephemeral port and would eventually change.  
+ 
+When I was testing to see that mgmt01 could ping log01, I forgot to exit out of an SSH session into web01, and that made it seem like I didn't have any connection until I saw the mistake and exited out of the SSH session back into the mgmt01 console. 
+ 
+It was important to recall that when setting the network zones that the "from" setting and the name should have opposite orders (ex. "MGMT from LAN" is named LAN-to-MGMT)
 # Tech Journal Questions 
 
