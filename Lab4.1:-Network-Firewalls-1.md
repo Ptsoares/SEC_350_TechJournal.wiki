@@ -139,8 +139,52 @@ commit
 ```
 save
 ```
-
+Use the following to start debugging firewall issues so that the correct ports can be opened up:
+```
+tail -f /var/log/messages | grep LAN
+```
+On web01, effective ways to check and see what ports are being used was to run a test log, and to sign in as an invalid user onto the box. These triggered both `1514/tcp` and `514/udp` to appear as dropped packets in the `/var/log/messages` file on fw01. This means that in order for these services to run, these ports need to be opened up:
 ### DMZ-to-LAN
+In order to open up these ports, the following must be run to configure the firewall:
+```
+configure
+```
+```
+set firewall name DMZ-to-LAN rule 10 action accept
+```
+```
+set firewall name DMZ-to-LAN rule 10 description "SYSLOG to log01"
+```
+```
+set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
+```
+```
+set firewall name DMZ-to-LAN rule 10 destination port 514
+```
+```
+set firewall name DMZ-to-LAN rule 10 protocol udp
+```
+```
+set firewall name DMZ-to-LAN rule 15 action accept
+```
+```
+set firewall name DMZ-to-LAN rule 15 description "wazuh agent to log01"
+```
+```
+set firewall name DMZ-to-LAN rule 15 destination address 172.16.200.10
+```
+```
+set firewall name DMZ-to-LAN rule 15 destination port 1514
+```
+```
+set firewall name DMZ-to-LAN rule 15 protocol tcp
+```
+```
+commit
+```
+```
+save
+```
 ### LAN-to-WAN
 ### WAN-to-LAN
 ### DMZ-to-LAN Continued
