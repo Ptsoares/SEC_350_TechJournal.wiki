@@ -216,6 +216,35 @@ save
 ```
 
 ### LAN-to-WAN
+This firewall needs to be configured in an open manner so that LAN clients can initiate WAN connections:
+```
+configure
+```
+```
+set firewall name LAN-to-WAN default-action drop
+```
+```
+set firewall name LAN-to-WAN enable-default-log
+```
+```
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+```
+```
+commit
+```
+```
+save
+```
+```
+set firewall name LAN-to-WAN rule 1 action accept
+```
+```
+commit
+```
+```
+save
+```
+
 ### WAN-to-LAN
 ### DMZ-to-LAN Continued
 ## Configuring fw-mgmt
