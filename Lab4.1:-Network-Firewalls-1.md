@@ -466,7 +466,12 @@ When I was initially setting up the firewall rules, instead of accounting for al
  
 When I was testing to see that mgmt01 could ping log01, I forgot to exit out of an SSH session into web01, and that made it seem like I didn't have any connection until I saw the mistake and exited out of the SSH session back into the mgmt01 console. 
  
-It was important to recall that when setting the network zones that the "from" setting and the name should have opposite orders (ex. "MGMT from LAN" is named LAN-to-MGMT)
+It was important to recall that when setting the network zones that the "from" setting and the name should have opposite orders (ex. "MGMT from LAN" is named LAN-to-MGMT) 
+# Exporting relevant vyOS commands to a GitHub repository
+On both firewalls, you can pull the configuration commands using the following one-liner. From this, you can copy/paste into git or right onto GitHub:
+```
+show configuration commands | grep -v "syslog\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack"
+```
 # Tech Journal Questions 
 Reflect on this week: 
 
