@@ -280,7 +280,29 @@ commit
 ```
 save
 ```
-### DMZ-to-LAN Continued
+### DMZ-to-LAN Continued 
+Now it's time to create another firewall to allow certain traffic from between the LAN and DMZ: 
+```
+configure
+```
+```
+set firewall name LAN-to-DMZ default-action drop
+```
+```
+set firewall name LAN-to-DMZ enable-default-log
+```
+```
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+```
+```
+commit
+```
+```
+save
+```
+Now that there's a firewall, we need to adjust it to allow the appropriate traffic:
+```
+
 ## Configuring fw-mgmt
 ### Create LAN and MGMT Zones on fw-mgmt
 ### LAN-to-MGMT
