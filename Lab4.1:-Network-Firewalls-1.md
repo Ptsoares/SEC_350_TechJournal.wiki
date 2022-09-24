@@ -468,4 +468,6 @@ When I was testing to see that mgmt01 could ping log01, I forgot to exit out of 
  
 It was important to recall that when setting the network zones that the "from" setting and the name should have opposite orders (ex. "MGMT from LAN" is named LAN-to-MGMT)
 # Tech Journal Questions 
+Reflect on this week: 
 
+This week's lab was ultimately a test of troubleshooting skills, and it gave me more insight into using logs and commands such as `tracepath` and `grep` for locating important information within a system. This week I began to get a better understanding of how to navigate through CentOS and Wazuh. SSH and firewall troubleshooting have always been a point of struggle as I worked through earlier curriculum, and this work forced me to find new ways to solve problems and take more time to understand how the systems are interconnected and interdependent. As usual, there were many small things that lead to larger troubleshooting activities, such as the SSH session I'd left open by accident (seen above in troubleshooting). Because of the format of this work, I've become more reliant on the skills I've already learned as opposed to looking for answers online. 
