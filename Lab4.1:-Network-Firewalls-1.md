@@ -271,9 +271,9 @@ commit
 ```
 save
 ```
-### DMZ-to-LAN Continued 
+### LAN-to-DMZ Continued 
 Since there's already a firewall set up, we need to adjust it to allow the appropriate traffic:
- 
+
 Configuring traffic from the LAN to web01:
 ```
 set firewall name LAN-to-DMZ rule 10 action accept
@@ -304,10 +304,10 @@ set firewall name LAN-to-DMZ rule 15 source address 172.16.150.10
 set firewall name LAN-to-DMZ rule 15 destination address 172.16.50.3
 ```
 ```
-set firewall name LAN-to-DMZ rule 10 destination port 22
+set firewall name LAN-to-DMZ rule 15 destination port 22
 ```
 ```
-set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name LAN-to-DMZ rule 15 protocol tcp
 ```
 ```
 commit
@@ -317,10 +317,10 @@ save
 ``` 
 Configure **DMZ-to-LAN** to allow established connections back through the firewall:
 ```
-set firewall name WAN-to-LAN rule 1 action accept
+set firewall name DMZ-to-LAN rule 1 action accept
 ```
 ```
-set firewall name WAN-to-LAN rule 1 state established enable
+set firewall name DMZ-to-LAN rule 1 state established enable
 ```
 ```
 commit
