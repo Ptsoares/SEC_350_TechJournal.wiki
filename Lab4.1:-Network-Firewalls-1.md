@@ -333,10 +333,14 @@ Prior to starting this section, you should be able to do the following:
 1. mgmt01 should be able to ping log01
 2. You should be able to browse to Wazuh on mgmt01 
 ### Create LAN and MGMT Zones on fw-mgmt
-Create the firewall zones, assign the proper interfaces:
+Assign the proper interfaces:
 ```
-configure
+set zone-policy zone LAN interface eth0
 ```
+```
+set zone-policy zone MGMT interface eth1
+```
+Create the firewall zones:
 ```
 set firewall name LAN-to-MGMT default-action drop
 ```
