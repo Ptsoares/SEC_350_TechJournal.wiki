@@ -194,19 +194,10 @@ With this information we can determine what the destination address and destinat
 configure
 ```
 ```
-set firewall name LAN-to-DMZ rule 10 action accept
+set firewall name LAN-to-DMZ rule 1 action accept
 ```
 ```
-set firewall name LAN-to-DMZ rule 10 description "log01 to wazuh agent"
-```
-```
-set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
-```
-```
-set firewall name LAN-to-DMZ rule 10 destination port 41828
-```
-```
-set firewall name LAN-to-DMZ rule 10 protocol tcp
+set firewall name WAN-to-LAN rule 1 state established enable
 ```
 ```
 commit
@@ -281,18 +272,55 @@ commit
 save
 ```
 ### DMZ-to-LAN Continued 
-Now it's time to create another firewall to allow certain traffic from between the LAN and DMZ: 
+Since there's already a firewall set up, we need to adjust it to allow the appropriate traffic:
+ 
+Configuring traffic from the LAN to web01:
 ```
-configure
-```
-```
-set firewall name LAN-to-DMZ default-action drop
-```
-```
-set firewall name LAN-to-DMZ enable-default-log
+set firewall name LAN-to-DMZ rule 10 action accept
 ```
 ```
-set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+set firewall name LAN-to-DMZ rule 10 description "LAN to web01"
+```
+```
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+```
+```
+set firewall name LAN-to-DMZ rule 10 destination port 80
+```
+```
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+```
+Configuring traffic from mgmt01 to web01:
+```
+set firewall name LAN-to-DMZ rule 15 action accept
+```
+```
+set firewall name LAN-to-DMZ rule 15 description "mgmt01 to web01"
+```
+```
+set firewall name LAN-to-DMZ rule 15 source address 172.16.150.10
+```
+```
+set firewall name LAN-to-DMZ rule 15 destination address 172.16.50.3
+```
+```
+set firewall name LAN-to-DMZ rule 10 destination port 22
+```
+```
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+```
+```
+commit
+```
+```
+save
+``` 
+Configure **DMZ-to-LAN** to allow established connections back through the firewall:
+```
+set firewall name WAN-to-LAN rule 1 action accept
+```
+```
+set firewall name WAN-to-LAN rule 1 state established enable
 ```
 ```
 commit
@@ -300,9 +328,6 @@ commit
 ```
 save
 ```
-Now that there's a firewall, we need to adjust it to allow the appropriate traffic:
-```
-
 ## Configuring fw-mgmt
 ### Create LAN and MGMT Zones on fw-mgmt
 ### LAN-to-MGMT
