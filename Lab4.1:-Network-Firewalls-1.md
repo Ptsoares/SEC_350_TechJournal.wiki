@@ -328,7 +328,12 @@ commit
 ```
 save
 ```
-## Configuring fw-mgmt
+## Configuring fw-mgmt 
+Prior to starting this section, you should be able to do the following:
+1. mgmt01 should be able to ping log01
+2. mgmt01 should be able to browse to wazuh on log01 
+ 
+
 ### Create LAN and MGMT Zones on fw-mgmt
 ### LAN-to-MGMT
 ### MGMT-to-LAN
