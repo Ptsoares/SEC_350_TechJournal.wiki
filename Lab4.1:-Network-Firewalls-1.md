@@ -185,6 +185,36 @@ commit
 ```
 save
 ```
+Now it's important to find LAN-to-DMZ traffic that has been dropped that has a SPT=1514. This is a tcp connection, so we need to allow established back through the related firewall (LAN-to-DMZ). We can check this with:
+```
+cat /var/log/messages | grep LAN-to-DMZ | grep "SPT=1514"
+```
+With this information we can determine what the destination address and destination port is, and set up a returning firewall rule:
+```
+configure
+```
+```
+set firewall name LAN-to-DMZ rule 10 action accept
+```
+```
+set firewall name LAN-to-DMZ rule 10 description "log01 to wazuh agent"
+```
+```
+set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+```
+```
+set firewall name LAN-to-DMZ rule 10 destination port 41828
+```
+```
+set firewall name LAN-to-DMZ rule 10 protocol tcp
+```
+```
+commit
+```
+```
+save
+```
+
 ### LAN-to-WAN
 ### WAN-to-LAN
 ### DMZ-to-LAN Continued
