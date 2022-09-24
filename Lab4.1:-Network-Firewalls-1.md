@@ -272,6 +272,9 @@ save
 set firewall name WAN-to-LAN rule 1 action accept
 ```
 ```
+set firewall name WAN-to-LAN rule 1 state established enable
+```
+```
 commit
 ```
 ```
