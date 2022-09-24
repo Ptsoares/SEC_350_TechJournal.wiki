@@ -362,14 +362,74 @@ commit
 save
 ```
 ### LAN-to-MGMT 
-Allows 514/udp to from LAN to log01:
-
-Allows 1514/tcp to from LAN to log01:
-
-Allots 443/tcp from mgmt01 on LAN to log01:
-
+Now it's time to configure some of the rules for the LAN-to-MGMT firewall:
+```
+configure
+```
+Allows 514/udp from LAN to log01:
+```
+set firewall name LAN-to-MGMT rule 10 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+```
+```
+set firewall name LAN-to-MGMT rule 10 destination port 514
+```
+```
+set firewall name LAN-to-MGMT rule 10 protocol udp
+```
+```
+set firewall name LAN-to-MGMT rule 10 description "Allow LAN access to log01 via 514/udp"
+``` 
+Allows 1514/tcp from LAN to log01:
+```
+set firewall name LAN-to-MGMT rule 15 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 15 destination address 172.16.200.10
+```
+```
+set firewall name LAN-to-MGMT rule 15 destination port 1514
+```
+```
+set firewall name LAN-to-MGMT rule 15 protocol tcp
+```
+```
+set firewall name LAN-to-MGMT rule 15 description "Allow LAN access to log01 via 1514/tcp"
+``` 
+Allows 443/tcp from mgmt01 on LAN to log01:
+```
+set firewall name LAN-to-MGMT rule 20 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 20 source address 172.16.150.10
+```
+```
+set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10
+```
+```
+set firewall name LAN-to-MGMT rule 20 destination port 443
+```
+```
+set firewall name LAN-to-MGMT rule 20 protocol tcp
+```
+```
+set firewall name LAN-to-MGMT rule 20 description "Allow mgmt01 access to log01 via 443/tcp"
+``` 
 Allows all ICMP to log01 from LAN:
-
+```
+set firewall name LAN-to-MGMT rule 25 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 25 destination address 172.16.200.10
+```
+```
+set firewall name LAN-to-MGMT rule 25 protocol icmp
+```
+```
+set firewall name LAN-to-MGMT rule 25 description "Allow ping from LAN to log01"
+```
 Allows established traffic back through the related firewall:
 ```
 set firewall name LAN-to-MGMT rule 1 action accept
