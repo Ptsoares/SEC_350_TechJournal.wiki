@@ -69,9 +69,77 @@ The following command is used to monitor firewall logs:
 tail -f /var/log/messages | grep WAN
 ``` 
 If an attempted connection is made again, you should see the DPT (Destination Port) and DST (Destination Address) in the logs. This means that the default drop rule for WAN-to-DMZ via eth0 has been established. 
-**STOPPED WORK AT DELIVERABLE 1**
+ 
+The next step is to allow HTTP traffic from the WAN to the DMZ-based web01 server (do this in configure mode from fw01): 
+```
+set firewall name WAN-to-DMZ rule 10 action accept
+```
+```
+set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
+```
+```
+set firewall name WAN-to-DMZ rule 10 destination port 80
+```
+```
+set firewall name WAN-to-DMZ rule 10 protocol tcp
+```
+```
+set firewall name WAN-to-DMZ rule 10 description "Allow WAN Access to Web01 HTTP"
+``` 
+This theoretically should allow for a connection, but there's another element that's preventing the connection. The DMZ-to-WAN firewall needs to be explicitly told that authorized connections started in the WAN are allowed back out, hence the following step:
 ### Allowing Established Connections back out again
+Brief review on configuring the webpage:
+On web01, navigate to `/var/www/html` and use `sudo vi index.html` to create a index file. Inside this file, write something similar to the following, so that when you test your connection, you should receive a message based on what's included: `Welcome to the web01 page!`
+  
+Back on fw01, we need to finish the firewall configuration so that the connection can be completed between the WAN and DMZ networks. 
+
+Run the following to open up traffic:
+```
+configure
+```
+```
+set firewall name DMZ-to-WAN rule 1 action accept
+```
+```
+set firewall name DMZ-to-WAN rule 1 state established enable
+```
+```
+commit
+```
+```
+save
+```
+Now, when you `curl http://172.16.50.3` (the webserver) from rw01, you'll see the contents of the webpage!
 ### DMZ and LAN Traffic
+Now it's time to create more default firewalls that will be linked to zone policies. On fw01: 
+```
+configure
+```
+```
+set firewall name DMZ-to-LAN default-action drop
+```
+```
+set firewall name DMZ-to-LAN enable-default-log
+```
+```
+set firewall name LAN-to-DMZ default-action drop
+```
+```
+set firewall name LAN-to-DMZ enable-default-log
+```
+```
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+```
+```
+set zone-policy zone LAN from DMZ firewall name DMZ-to-LAN
+```
+```
+commit
+```
+```
+save
+```
+
 ### DMZ-to-LAN
 ### LAN-to-WAN
 ### WAN-to-LAN
@@ -83,3 +151,4 @@ If an attempted connection is made again, you should see the DPT (Destination Po
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
+
