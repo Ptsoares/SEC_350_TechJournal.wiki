@@ -46,9 +46,13 @@ DO NOT SAVE, unless you delete this rule after you've finished your update. The 
 exit discard
 ```
 ## Adding mod_security, the core rule set and php to web01
-Run the following on web01 to install the necessary services:
+Run the following on web01 to install the necessary services (mod_security and the php necessary to make a webshell work):
 ```
 sudo yum install mod_security mod_security_crs install php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysqlnd -y
+```
+Restart httpd to apply changes:
+```
+sudo systemctl restart httpd
 ```
 ### Testing ModSecurity
 
