@@ -63,8 +63,15 @@ Another check (as root in /var/log):
 cat error_log | grep ModSecurity
 ```
 ### Testing ModSecurity
-
-
+Right now navigating to the webserver (index.html in particular) will return a 403 Forbidden error. In `/var/log`, you can run the following to check logs and see the error:
+```
+cat error_log | grep 960017
+``` 
+We need to instruct ModSecurity to allow access to web01 via an IP address. This is achieved by editing `/etc/httpd/conf.d/mod_security.conf`.  Rule **960017** was the associated rule that prevented our access, which is what was in the error message shown above.
+![screenshot04_09_26_2022](https://user-images.githubusercontent.com/71037439/192317160-036a1533-ed30-432c-b432-d4e40d94d46c.PNG)
+The file should be edited so that it resembles the image above:
+ 
+After restarting httpd again once the file has been saved, you should be able to `curl` your webserver from the WAN.
 # Problems and Troubleshooting 
-When I was looking for the error_log entries I initially was in the configuration directory for httpd, as opposed to /var/log/... In the case of httpd, the configuration and logs aren't in the same tree, so it won't find the logs if you're in the config directory. Also note that you'll need to be root or use the full filepath as a sudoer in order to access the log data.
+When I was looking for the error_log entries I initially was in the configuration directory for httpd, as opposed to /var/log/... In the case of httpd, the configuration and logs aren't in the same tree, so it won't find the logs if you're in the config directory. Also note that you'll need to be root or use the full file path as a sudoer in order to access the log data.
 # Tech Journal Questions
