@@ -54,9 +54,17 @@ Restart httpd to apply changes:
 ```
 sudo systemctl restart httpd
 ```
+Check to see that ModSecurity has been installed:
+```
+sudo httpd -M | grep security2
+```
+Another check (as root in /var/log):
+```
+cat error_log | grep ModSecurity
+```
 ### Testing ModSecurity
 
 
 # Problems and Troubleshooting 
-
+When I was looking for the error_log entries I initially was in the configuration directory for httpd, as opposed to /var/log/... In the case of httpd, the configuration and logs aren't in the same tree, so it won't find the logs if you're in the config directory. Also note that you'll need to be root or use the full filepath as a sudoer in order to access the log data.
 # Tech Journal Questions
