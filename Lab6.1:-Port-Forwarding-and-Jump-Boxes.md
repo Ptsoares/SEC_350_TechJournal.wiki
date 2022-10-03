@@ -70,7 +70,9 @@ Use a file editor to edit the config file:
 ```
 vi /etc/netplan/01-network-manager-all.yaml
 ``` 
-Replace the information within the file with the correct information, configured to fit the network you are working with. Here is a screenshot as an example. ![screenshot04_10_03_2022](https://user-images.githubusercontent.com/71037439/193618825-9a7fef26-1173-4e15-88cd-9d487fb775f0.PNG)
+Replace the information within the file with the correct information, configured to fit the network you are working with. Here is a screenshot as an example.  
+ 
+![screenshot04_10_03_2022](https://user-images.githubusercontent.com/71037439/193618825-9a7fef26-1173-4e15-88cd-9d487fb775f0.PNG)
 
 Save + close the file, and then test the configuration by running the following: `netplan try`. If this is validated by the system, apply the changes with `netplan apply`. Run `ip addr` again to ensure changes were applied.  
  
