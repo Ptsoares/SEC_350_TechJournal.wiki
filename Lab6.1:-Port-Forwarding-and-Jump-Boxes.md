@@ -46,6 +46,33 @@ Use the following to check the configuration:
 ```
 show nat destination rule 10
 ```
+When you `curl` the eth0 interface IP from rw01, you should see web01 now! 
+## The Jump Box
+![screenshot03_10_03_2022](https://user-images.githubusercontent.com/71037439/193614590-bb7825e6-80f6-457b-9d96-5538d206b668.PNG)
+ 
+Our next step is to set up and configure a new system, jump. 
+ 
+Step 1 (as always) is to set the network adapter appropriately--in this case, jump needs to be set to the DMZ network. Once that's complete, power on the box and sign in using default credentials. Keep in mind when networking this box that it's an Ubuntu box, and therefore requires that we use `netplan` as opposed to a CentOS setup such as `nmtui`. 
+ 
+Ubuntu uses netplan as its default network manager-- in order to configure the IP address, we will need to `cd` out of the home directory.
+```
+cd /etc/netplan
+``` 
+If you run `ls /etc/netplan` you can determine the file name of the config file (it will be a .yaml file). 
+ 
+The next step is to create a backup of the default config file using `cp`.  
+```
+sudo cp /etc/netplan/01-network-manager-all.yaml 01-network-manager-all.yaml.bak
+``` 
+**Note that this file name will likely be different, and should be accounted for** 
+ 
+Use a file editor to edit the config file: 
+```
+vi /etc/netplan/01-network-manager-all.yaml
+``` 
+Replace the information within the file with the correct information, configured to fit the network you are working with. Here is a screenshot as an example. ![screenshot04_10_03_2022](https://user-images.githubusercontent.com/71037439/193618825-9a7fef26-1173-4e15-88cd-9d487fb775f0.PNG)
+
+Save + close the file, and then test the configuration by running the following: `netplan try`. If this is validated by the system, apply the changes with `netplan apply`. Run `ip addr` again to ensure changes were applied. 
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
