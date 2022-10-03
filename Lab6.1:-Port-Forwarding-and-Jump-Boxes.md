@@ -135,6 +135,19 @@ commit
 save
 ```
 You should run `show service ssh` again to see if the listen address has been changed appropriately. Like with most things in vyos, adding an address won't overwrite an existing address, it'll append the new address to the existing list. That is why we need to delete the existing `listen-address`.
+## Key Generation on rw01
+Now it's time to create a keypair for SSH access to jump. On rw01, make sure to create a unique name and add a comment to indicate the purpose. It's important to add a passphrase as well. 
+```
+ssh-keygen -t rsa -C "Key for SSH access to jump-[USER]"
+```
+You'll be prompted to enter a file in which to save the key, use something to do with the jump box so it's well organized. Enter a passphrase when prompted, and you should get a message stating where the public key has been saved. With the setup I have, the keys are stored in the home directory. 
+ 
+Back on the jump box, we need to create a new user and configure their account so that there's no password and then copy over the public key that was just created from rw01. 
+```
+sudo adduser [USER]-jump --disabled-password
+``` 
+STOPPED HERE (See bookmarks for notes on the next step, copying the public key over)
+
 
 # Problems and Troubleshooting 
 
