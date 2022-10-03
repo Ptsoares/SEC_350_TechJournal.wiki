@@ -90,7 +90,52 @@ Now we need to lock down accounts. Let's change the default password for the def
 passwd [USER]
 ```
 You'll be prompted to enter and then re-enter the new password for that user.
-## Firewalls and SSH
+## Firewalls and SSH 
+### Return to fw01 and change the LAN-TO-DMZ firewall rules to ensure that mgmt01 can SSH into any server on the DMZ
+```
+configure
+```
+```
+set firewall name LAN-to-DMZ rule 20 description "SSH from mgmt01 to DMZ"
+```
+```
+set firewall name LAN-to-DMZ rule 20 action accept
+```
+```
+set firewall name LAN-to-DMZ rule 20 destination port 22
+```
+```
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+```
+```
+set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10
+```
+```
+commit
+```
+```
+save
+```
+### fw01 should only be listening for SSH on the LAN interface, not on all of them
+If you run the command below right now, you should see that the listen address is set to 0.0.0.0 (all addresses).
+```
+show service ssh
+```
+In order to change this, we need to reconfigure the ssh service:
+```
+set service ssh listen-address 172.16.150.2
+```
+```
+del service ssh listen-address 0.0.0.0
+```
+```
+commit
+```
+```
+save
+```
+You should run `show service ssh` again to see if the listen address has been changed appropriately. Like with most things in vyos, adding an address won't overwrite an existing address, it'll append the new address to the existing list. That is why we need to delete the existing `listen-address`.
+
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
