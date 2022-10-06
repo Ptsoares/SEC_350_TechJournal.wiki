@@ -140,16 +140,30 @@ Now it's time to create a keypair for SSH access to jump. On rw01, make sure to 
 ```
 ssh-keygen -t rsa -C "Key for SSH access to jump-[USER]"
 ```
-You'll be prompted to enter a file in which to save the key, use something to do with the jump box so it's well organized. Enter a passphrase when prompted, and you should get a message stating where the public key has been saved. With the setup I have, the keys are stored in the home directory. 
+You'll be prompted to enter a file in which to save the key, use something to do with the jump box so it's well organized. Enter a passphrase when prompted, and you should get a message stating where the public key has been saved. With the setup I have, the keys are stored in the home directory.
  
-Back on the jump box, we need to create a new user and configure their account so that there's no password and then copy over the public key that was just created from rw01. 
+### Transferring the public key from rw01 to [user]-jump 
+Back on the jump box, we need to create a new user and then copy over the public key that was just created from rw01 so they can authenticate without a password. 
 ```
-sudo adduser [USER]-jump --disabled-password
-``` 
-STOPPED HERE (See bookmarks for notes on the next step, copying the public key over)
+sudo adduser [USER]-jump
+```
 
+In order for the file to be stored under the new user, we need to make a directory and add a file to copy the public key to. From the ~ dir as the new user on jump:
+```
+mkdir .ssh
+```
+Then create an empty file called "authorized_keys"
+```
+vi authorized_keys
+```
+Make sure to `:wq` out of the file to save it as an empty file.
+ 
+Now use mgmt01 and open two different terminal windows and SSH into both rw01 and [user]-jump since we just configured the firewall to allow SSH traffic. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into [user]-jump and logged in as the new user that was just created, navigate to `.ssh` and open "authorized_keys" with your preferred file editor. Paste the contents of the clipboard into the file, and `:wq` back out. This should have efficiently transferred the public SSH key from rw01 to [user]-jump via existing firewall rules.
+
+***Stopped partway through passwordless user section***
 
 # Problems and Troubleshooting 
+It took me a while to figure out how to transfer over the public key from rw01 on the WAN to [user]-jump on the DMZ. I was looking at `ssh-copy-id` as a potential option, in addition to adding the public key to my GitHub and using `wget` to add the key to my `authorized_keys` file. This proved ineffective, since I don't have the same internet privileges from [user]-jump due to the firewall rules. I ended up looking at what I'd done in the lab as context for a possible solution, and realized that the firewall traffic allows my management box to SSH to both machines. From there I had the idea to use the terminals to copy and paste the key from two different terminal windows.
 
 # Tech Journal Questions 
 ## Reflection.  What gave you issues in the lab and how did you overcome them?
