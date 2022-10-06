@@ -158,7 +158,9 @@ vi authorized_keys
 ```
 Make sure to `:wq` out of the file to save it as an empty file.
  
-Now use mgmt01 and open two different terminal windows and SSH into both rw01 and [user]-jump since we just configured the firewall to allow SSH traffic. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into [user]-jump and logged in as the new user that was just created, navigate to `.ssh` and open "authorized_keys" with your preferred file editor. Paste the contents of the clipboard into the file, and `:wq` back out. This should have efficiently transferred the public SSH key from rw01 to [user]-jump via existing firewall rules.
+Now use mgmt01 and open two different terminal windows and SSH into both rw01 and jump since we just configured the firewall to allow SSH traffic. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into jump and logged in as the new user that was just created, navigate to `.ssh` and open "authorized_keys" with your preferred file editor. Paste the contents of the clipboard into the file, and `:wq` back out. This should have efficiently transferred the public SSH key from rw01 to [user]-jump via existing firewall rules.
+ 
+Run the command `ssh-add` on jump to open a connection with the authentication agent.
 
 ***Stopped partway through passwordless user section***
 
