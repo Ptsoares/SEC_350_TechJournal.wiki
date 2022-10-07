@@ -167,7 +167,30 @@ The following only needs to be done if you're operating as root to ensure that t
 ```
 chown -R [USERNAME]:[USERNAME] /home/[USERNAME]/.ssh
 ```
+
+To ensure permissions are correct, use the following on the client:
+```
+chmod 700 .ssh
+```
+```
+chmod 600 .ssh/authorized_keys
+``` 
  
+***Edit I did to rw01 for testing purposes, this note is here in case I need to undo this action:***
+  
+```
+sudo vi /etc/ssh/sshd_config
+```
+Uncommented the line on password authentication and set to "no". Then restarted ssh service. 
+   
+What I'm testing with:
+```
+ssh -i jumpkey parker-remote@10.0.17.19
+```
+Currently receiving the following error:
+```
+parker-remote@10.0.17.19: Permission denied (publickey) .
+```
 ## Port Forward TCP/22 -> Jump
 ### Create a port forward for tcp/22 on fw01 and have it redirected to jump
 This next step is to port forward port 22/tcp traffic to the jump box. On fw01, run the following:
