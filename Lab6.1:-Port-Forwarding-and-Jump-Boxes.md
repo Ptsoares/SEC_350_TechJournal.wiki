@@ -142,30 +142,95 @@ ssh-keygen -t rsa -C "Key for SSH access to jump-[USER]"
 ```
 You'll be prompted to enter a file in which to save the key, use something to do with the jump box so it's well organized. Enter a passphrase when prompted, and you should get a message stating where the public key has been saved. With the setup I have, the keys are stored in the home directory.
  
-### Transferring the public key from rw01 to [user]-jump 
+### Transferring the public key from rw01 to [user]-remote 
 Back on the jump box, we need to create a new user and then copy over the public key that was just created from rw01 so they can authenticate without a password. 
 ```
-sudo adduser [USER]-jump
+sudo adduser [USER]-remote --passwordless-user
 ```
 
 In order for the file to be stored under the new user, we need to make a directory and add a file to copy the public key to. From the ~ dir as the new user on jump:
 ```
 mkdir .ssh
 ```
-Then create an empty file called "authorized_keys"
+Then create an empty file called "authorized_keys" inside that newly created directory
 ```
-vi authorized_keys
+touch authorized_keys
 ```
-Make sure to `:wq` out of the file to save it as an empty file.
  
-Now use mgmt01 and open two different terminal windows and SSH into both rw01 and jump since we just configured the firewall to allow SSH traffic. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into jump and logged in as the new user that was just created, navigate to `.ssh` and open "authorized_keys" with your preferred file editor. Paste the contents of the clipboard into the file, and `:wq` back out. This should have efficiently transferred the public SSH key from rw01 to [user]-jump via existing firewall rules.
+Now use mgmt01 and open two different terminal windows and SSH into both rw01 and the jump box. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into jump and logged in as the new user that was just created, navigate to `.ssh` and open "authorized_keys" with your preferred file editor. Paste the contents of the clipboard into the file, and `:wq` back out. This should have efficiently transferred the public SSH key from rw01 to [user]-jump via existing firewall rules. 
  
-Run the command `ssh-add` on jump to open a connection with the authentication agent.
-
-***Stopped partway through passwordless user section***
+Another step that needs to occur is that we need to ensure that ownership of this created directory and the "authorized_keys" file is under the newly created user. Use the following for both the directory and the file, it's a good idea to specify the full path! (Note that this was done from root).
+```
+chmod -R go= /home/[USERNAME]/.ssh
+```
+The following only needs to be done if you're operating as root to ensure that the user owns the information:
+```
+chown -R [USERNAME]:[USERNAME] /home/[USERNAME]/.ssh
+```
+ 
+## Port Forward TCP/22 -> Jump
+### Create a port forward for tcp/22 on fw01 and have it redirected to jump
+This next step is to port forward port 22/tcp traffic to the jump box. On fw01, run the following:
+```
+configure
+```
+```
+set nat destination rule 15 description "SSH->JUMP"
+```
+```
+set nat destination rule 15 destination port 22
+```
+```
+set nat destination rule 15 protocol tcp
+```
+```
+set nat destination rule 15 inbound-interface eth0
+```
+```
+set nat destination rule 15 translation address 172.16.50.4
+```
+The address above should be the IP for your jumpbox!
+```
+set nat destination rule 15 translation port 22
+```
+```
+commit
+```
+```
+save
+``` 
+### Adjust WAN-TO-DMZ to allow SSH from WAN into jump
+Now we need to adjust the network firewall so that we can SSH from the WAN into the jump box
+Check the WAN-to-DMZ network firewall rules first to make sure we add a rule with the correct number first:
+```
+show firewall name WAN-to-DMZ
+```
+In my case, I only had a rule 1 and rule 10, so I'll make this rule number 15.
+```
+set firewall name WAN-to-DMZ rule 15 description "SSH from WAN to jump"
+```
+```
+set firewall name WAN-to-DMZ rule 15 action accept
+```
+```
+set firewall name WAN-to-DMZ rule 15 destination port 22
+```
+```
+set firewall name WAN-to-DMZ rule 15 protocol tcp
+```
+```
+set firewall name WAN-to-DMZ rule 15 destination address 172.16.50.4
+```
+```
+commit
+```
+```
+save
+```
+This should ensure that SSH connections coming from the WAN can reach the jump box (172.16.50.4).
 
 # Problems and Troubleshooting 
-It took me a while to figure out how to transfer over the public key from rw01 on the WAN to [user]-jump on the DMZ. I was looking at `ssh-copy-id` as a potential option, in addition to adding the public key to my GitHub and using `wget` to add the key to my `authorized_keys` file. This proved ineffective, since I don't have the same internet privileges from [user]-jump due to the firewall rules. I ended up looking at what I'd done in the lab as context for a possible solution, and realized that the firewall traffic allows my management box to SSH to both machines. From there I had the idea to use the terminals to copy and paste the key from two different terminal windows.
+It took me a while to figure out how to transfer over the public key from rw01 on the WAN to [user]-jump on the DMZ. I was looking at `ssh-copy-id` as a potential option, in addition to adding the public key to my GitHub and using `wget` to add the key to my `authorized_keys` file. This proved ineffective, since I don't have the same internet privileges from [user]-jump due to the firewall rules. I ended up looking at what I'd done in the lab as context for a possible solution, and realized that the firewall traffic allows my management box to SSH to both machines. From there I had the idea to use the terminals to copy and paste the key from two different terminal windows. I needed to also change the ownership of the .ssh directory and "authorized_keys" file in order for the user to authenticate with the public key. Setting up the port forward and SSH firewall rule should open up this communication so that my user can authenticate as such onto the jump box.
 
 # Tech Journal Questions 
 ## Reflection.  What gave you issues in the lab and how did you overcome them?
