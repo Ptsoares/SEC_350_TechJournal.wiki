@@ -250,7 +250,32 @@ commit
 ```
 save
 ```
-This should ensure that SSH connections coming from the WAN can reach the jump box (172.16.50.4).
+This should ensure that SSH connections coming from the WAN can reach the jump box (172.16.50.4). 
+ 
+## Create an account for the internal admin
+jump needs to be managed via SSH from mgmt01--we need a named administrative user (not the default admin user). 
+ 
+Run the following to configure a named administrative user for the jump box:
+ 
+Check if the user already exists (I'd already created the user, needed to add them to the sudo group though):
+```
+id [USERNAME]
+```
+If there aren't any results, or if the permissions need to be changed, run the following as applicable:
+```
+adduser [USERNAME]
+``` 
+```
+usermod -aG sudo [USERNAME]
+``` 
+Test to see if the account is properly created with:
+```
+id [USERNAME]
+``` 
+## Wazuh agent on Jump
+The last step in this lab is to install a Wazuh agent on jump. When it's completed, you should be able to see the agent from mgmt01. 
+### Setting up the firewall rule
+The easiest way to set up the firewall rule is to edit the existing rule, creating a range of ports. Port 1514 is already open, so adding 1515 as a range will make it easier to allow communication through the DMZ-to-LAN and LAN-to-MGMT networks. Beyond the notes here, it may be helpful to refer to the earlier instructions involved in setting up the web01 agent!
 
 # Problems and Troubleshooting 
 It took me a while to figure out how to transfer over the public key from rw01 on the WAN to [user]-jump on the DMZ. I was looking at `ssh-copy-id` as a potential option, in addition to adding the public key to my GitHub and using `wget` to add the key to my `authorized_keys` file. This proved ineffective, since I don't have the same internet privileges from [user]-jump due to the firewall rules. I ended up looking at what I'd done in the lab as context for a possible solution, and realized that the firewall traffic allows my management box to SSH to both machines. From there I had the idea to use the terminals to copy and paste the key from two different terminal windows. I needed to also change the ownership of the .ssh directory and "authorized_keys" file in order for the user to authenticate with the public key. Setting up the port forward and SSH firewall rule should open up this communication so that my user can authenticate as such onto the jump box.
