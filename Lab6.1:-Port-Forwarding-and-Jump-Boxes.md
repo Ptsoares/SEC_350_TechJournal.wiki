@@ -138,59 +138,44 @@ You should run `show service ssh` again to see if the listen address has been ch
 ## Key Generation on rw01
 Now it's time to create a keypair for SSH access to jump. On rw01, make sure to create a unique name and add a comment to indicate the purpose. It's important to add a passphrase as well. 
 ```
-ssh-keygen -t rsa -C "Key for SSH access to jump-[USER]"
+ssh-keygen -C jump-[USER] -f jump-[USER]
 ```
-You'll be prompted to enter a file in which to save the key, use something to do with the jump box so it's well organized. Enter a passphrase when prompted, and you should get a message stating where the public key has been saved. With the setup I have, the keys are stored in the home directory.
+Enter a passphrase when prompted, and you should get a message stating where the public key has been saved.
  
-### Transferring the public key from rw01 to [user]-remote 
+### Transferring the public key from rw01 to the remote user on jump box
 Back on the jump box, we need to create a new user and then copy over the public key that was just created from rw01 so they can authenticate without a password. 
 ```
-sudo adduser [USER]-remote --passwordless-user
+sudo adduser --disabled-password [USERNAME]
 ```
 
-In order for the file to be stored under the new user, we need to make a directory and add a file to copy the public key to. From the ~ dir as the new user on jump:
+In order for the file to be stored under the new user, we need to make a directory and add a file to copy the public key to. From the ~ dir as the new user on the jump box:
 ```
-mkdir .ssh
+mkdir /home/[USERNAME]/.ssh
 ```
 Then create an empty file called "authorized_keys" inside that newly created directory
 ```
-touch authorized_keys
+touch /home/[USERNAME]/.ssh/authorized_keys
 ```
- 
-Now use mgmt01 and open two different terminal windows and SSH into both rw01 and the jump box. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into jump and logged in as the new user that was just created, navigate to `.ssh` and open "authorized_keys" with your preferred file editor. Paste the contents of the clipboard into the file, and `:wq` back out. This should have efficiently transferred the public SSH key from rw01 to [user]-jump via existing firewall rules. 
- 
-Another step that needs to occur is that we need to ensure that ownership of this created directory and the "authorized_keys" file is under the newly created user. Use the following for both the directory and the file, it's a good idea to specify the full path! (Note that this was done from root).
-```
-chmod -R go= /home/[USERNAME]/.ssh
-```
-The following only needs to be done if you're operating as root to ensure that the user owns the information:
+Change the permissions so that the proper user has access:
 ```
 chown -R [USERNAME]:[USERNAME] /home/[USERNAME]/.ssh
 ```
-
-To ensure permissions are correct, use the following on the client:
 ```
-chmod 700 .ssh
+chmod 700 /home/[USERNAME]/.ssh
 ```
 ```
-chmod 600 .ssh/authorized_keys
+chmod 600 /home/[USERNAME]/.ssh/authorized_keys
 ``` 
- 
-***Edit I did to rw01 for testing purposes, this note is here in case I need to undo this action:***
   
+Now use mgmt01 and open two different terminal windows and SSH into both rw01 and the jump box. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into jump and logged in as the new user that was just created, paste the contents of the clipboard into the authorized_keys file. This should have efficiently transferred the public SSH key from rw01 to [USERNAME] of the jump box while keeping the existing firewall rules. 
+
 ```
-sudo vi /etc/ssh/sshd_config
+echo "PubkeyAuthentication yes" >> /etc/ssh/sshd_config
 ```
-Uncommented the line on password authentication and set to "no". Then restarted ssh service. 
-   
-What I'm testing with:
 ```
-ssh -i jumpkey parker-remote@10.0.17.19
+systemctl restart sshd
 ```
-Currently receiving the following error:
-```
-parker-remote@10.0.17.19: Permission denied (publickey) .
-```
+ 
 ## Port Forward TCP/22 -> Jump
 ### Create a port forward for tcp/22 on fw01 and have it redirected to jump
 This next step is to port forward port 22/tcp traffic to the jump box. On fw01, run the following:
