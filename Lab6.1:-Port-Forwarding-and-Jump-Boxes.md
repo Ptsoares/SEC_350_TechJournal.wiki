@@ -276,9 +276,66 @@ id [USERNAME]
 The last step in this lab is to install a Wazuh agent on jump. When it's completed, you should be able to see the agent from mgmt01. 
 ### Setting up the firewall rule
 The easiest way to set up the firewall rule is to edit the existing rule, creating a range of ports. Port 1514 is already open, so adding 1515 as a range will make it easier to allow communication through the DMZ-to-LAN and LAN-to-MGMT networks. Beyond the notes here, it may be helpful to refer to the earlier instructions involved in setting up the web01 agent!
+ 
+Run the following to open up traffic from the DMZ network to the MGMT network:
+From fw01:
+```
+set firewall name DMZ-to-LAN rule 15 destination port 1514-1515
+```
+```
+commit
+```
+```
+save
+```
+From fw-mgmt:
+```
+set firewall name LAN-to-MGMT rule 15 destination port 1514-1515
+```
+```
+commit
+```
+```
+save
+```
 
-# Problems and Troubleshooting 
-It took me a while to figure out how to transfer over the public key from rw01 on the WAN to [user]-jump on the DMZ. I was looking at `ssh-copy-id` as a potential option, in addition to adding the public key to my GitHub and using `wget` to add the key to my `authorized_keys` file. This proved ineffective, since I don't have the same internet privileges from [user]-jump due to the firewall rules. I ended up looking at what I'd done in the lab as context for a possible solution, and realized that the firewall traffic allows my management box to SSH to both machines. From there I had the idea to use the terminals to copy and paste the key from two different terminal windows. I needed to also change the ownership of the .ssh directory and "authorized_keys" file in order for the user to authenticate with the public key. Setting up the port forward and SSH firewall rule should open up this communication so that my user can authenticate as such onto the jump box.
+### Adding the Wazuh agent
+Now it's time to use the mgmt01 Wazuh UI to deploy a new agent, navigate to agents and configure as follows:
+1. Debian/Ubuntu
+3. x86_64
+4. 172.16.200.10 (Wazuh server address, in our case, log01)
+5. default
+6. The next step is a little trickier than with web01 because of the firewall rules. Run this command on your MGMT box: 
+```
+curl -so wazuh-agent-4.3.7.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.3.7-1_amd64.deb
+```
+Once the deb package is available on the MGMT box, the next step is to use SCP to send the deb package to jump via SSH. On MGMT:
+ 
+navigate to the location where the deb package was downloaded (in my case it was just the home directory), and SCP (consider that this name may look different) 
+```
+scp wazuh-agent-4.3.7.deb [USERNAME]@[JUMPBOXIPADDRESS]:/home/[USERNAME]
+```
+Authenticate in order to start the file transfer process. 
 
-# Tech Journal Questions 
-## Reflection.  What gave you issues in the lab and how did you overcome them?
+Next, use MGMT to SSH into the jump box as the named user and navigate to the file, you should be able to find the deb package.
+
+Run the following on the jump box to configure the deb package we SCP'd over:
+```
+sudo WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='default' dpkg -i ./wazuh-agent-4.3.7.deb
+```
+7. Start the Wazuh agent on jump:
+```
+sudo systemctl daemon-reload
+```
+```
+sudo systemtctl enable wazuh-agent
+```
+```
+sudo systemctl start wazuh-agent
+```
+On mgmt01, there should be a new agent that has populated. When you click on the agent, you can find the security events associated with the machine. Make sure to refresh if testing in real time!
+
+# Problems and Troubleshooting / Reflection
+It took me a while to figure out how to transfer over the public key from rw01 on the WAN to [user]-jump on the DMZ. I was looking at `ssh-copy-id` as a potential option, in addition to adding the public key to my GitHub and using `wget` to add the key to my `authorized_keys` file. This proved ineffective, since I don't have the same internet privileges from [user]-jump due to the firewall rules. I ended up looking at what I'd done in the lab as context for a possible solution, and realized that the firewall traffic allows my management box to SSH to both machines. From there I had the idea to use the terminals to copy and paste the key from two different terminal windows. I needed to also change the ownership of the .ssh directory and "authorized_keys" file in order for the user to authenticate with the public key. I made sure to set the permissions so that the public key was available, and that the user could access and authenticate as a result. The password less authentication is still a work in progress at the moment, and will be resolved shortly.
+ 
+Another somewhat difficult part of the lab was figuring out that I needed to separate the command that pulls the deb package and the one that configures the Wazuh agent--I only needed to pull the deb package onto the MGMT box and then SCP that over to the jump box. Once the deb package was available, I could run the configuration command against it from the jump box in order to add jump as a new agent.
