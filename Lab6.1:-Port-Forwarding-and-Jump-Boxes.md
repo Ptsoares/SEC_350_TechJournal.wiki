@@ -311,7 +311,7 @@ curl -so wazuh-agent-4.3.7.deb https://packages.wazuh.com/4.x/apt/pool/main/w/wa
 ```
 Once the deb package is available on the MGMT box, the next step is to use SCP to send the deb package to jump via SSH. On MGMT:
  
-navigate to the location where the deb package was downloaded (in my case it was just the home directory), and SCP (consider that this name may look different) 
+navigate to the location where the deb package was downloaded (this can be found by using `locate *.deb`), and SCP (consider that this name may look different) the package over to the named user on the jump box:
 ```
 scp wazuh-agent-4.3.7.deb [USERNAME]@[JUMPBOXIPADDRESS]:/home/[USERNAME]
 ```
