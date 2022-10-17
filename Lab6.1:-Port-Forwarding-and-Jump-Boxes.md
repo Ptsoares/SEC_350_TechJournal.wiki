@@ -168,14 +168,15 @@ chmod 600 /home/[USERNAME]/.ssh/authorized_keys
 ``` 
   
 Now use mgmt01 and open two different terminal windows and SSH into both rw01 and the jump box. On the window that is logged in as the rw01 user that generated the keypair, `cat` the public key. Copy the full results to your clipboard, and then on the other window that is SSH'd into jump and logged in as the new user that was just created, paste the contents of the clipboard into the authorized_keys file. This should have efficiently transferred the public SSH key from rw01 to [USERNAME] of the jump box while keeping the existing firewall rules. 
-
+ 
+From the jump box (through the MGMT box's SSH session or directly on the jump box):
 ```
 echo "PubkeyAuthentication yes" >> /etc/ssh/sshd_config
 ```
 ```
 systemctl restart sshd
 ```
- 
+This will ensure that public key authentication is allowed, and then a restart of the SSH service is done to apply the changes to the configuration file.
 ## Port Forward TCP/22 -> Jump
 ### Create a port forward for tcp/22 on fw01 and have it redirected to jump
 This next step is to port forward port 22/tcp traffic to the jump box. On fw01, run the following:
