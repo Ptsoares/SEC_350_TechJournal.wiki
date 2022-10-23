@@ -70,22 +70,22 @@ This will change how the homepage for the webserver looks!
  
 Very helpful [resource](https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview) that covers this simple setup process.
  
-In order to get connection from the webserver to the MGMT network, specifically mgmt01, we need to update the fw-mgmt box:
+In order to get connection from the webserver to mgmt01, we need to update the firewall:
 
 ```
-set firewall name LAN-to-MGMT rule 30 action accept
+set firewall name LAN-to-DMZ rule 25 action accept
 ```
 ```
-set firewall name LAN-to-MGMT rule 30 description "Allow HTTP to mgmt01"
+set firewall name LAN-to-DMZ rule 25 description "Allow HTTP to mgmt01"
 ```
 ```
-set firewall name LAN-to-MGMT rule 30 destination port 80
+set firewall name LAN-to-DMZ rule 25 destination port 80
 ```
 ```
-set firewall name LAN-to-MGMT rule 30 destination address 172.16.50.5
+set firewall name LAN-to-DMZ rule 25 destination address 172.16.50.5
 ```
 ```
-set firewall name LAN-to-MGMT rule 30 protocol tcp
+set firewall name LAN-to-DMZ rule 25 protocol tcp
 ```
 ```
 commit
