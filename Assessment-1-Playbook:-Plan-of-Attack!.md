@@ -94,7 +94,7 @@ Tasks for practicing (see the Assessment Prep Page):
 ## Nginx setup & custom web page
 * Refer to the process completed during practice [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab7.1:-Assessment-1-Prep-Guide#setting-up-nginx-web-server-on-practice). IP is NOT the same, so keep in mind when configuring, look at network map
 ## Setup syslog on edge01
-* Refer to the earlier lab here, IPs SHOULD be the same, log01 is supposed to be untouched **TBD**!!!!!
+* Refer to the earlier lab [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab2.1:-Syslog-Organization-on-log01#adjust-the-vyos-configuration-to-send-authentication-messages-from-fw01-to-log01), IPs SHOULD be the same, log01 is supposed to be untouched
 ## Jump box setup (Traveler nav. --> edge01 WAN IP --> nginx01 custom test page
 * Refer to the jump box lab [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab6.1:-Port-Forwarding-and-Jump-Boxes#port-forwarding), but keep in mind that we're using a Windows box now
 ## Traveler SSH key based authentication with Jump
