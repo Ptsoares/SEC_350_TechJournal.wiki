@@ -137,9 +137,17 @@ cat [PUBKEYFILENAME] >> /home/[PASSWORDLESSUSER]/.ssh/authorized_keys
 ```
 `cat` the file path above and make sure the key made it over okay.
  
-Now that the key has been moved and permissions have been set, the private key needs to be loaded in the desktop using Pageant. Locate where you saved the private key in your file system on the Windows box, and double-click the key. If you added a passphrase for access, you'll be prompted to enter it. 
+Now that the key has been moved and permissions have been set, the private key needs to be loaded in the desktop using Pageant. Locate where you saved the private key in your file system on the Windows box, and double-click the key. If you added a passphrase for access, you'll be prompted to enter it.  
  
-Now the private key should be loaded onto the desktop and is theoretically ready for use. Use PuTTY and specify the address of the Linux server, and then input the password-less user. You should be brought right into the remote session!
+On the Linux box, it's good to run the following to make sure that the service is set as expected:
+```
+echo "PubkeyAuthentication yes" >> /etc/ssh/sshd_config
+```
+```
+systemctl restart sshd
+```
+ 
+Now the private key should be loaded onto the desktop and is theoretically ready for use. Use PuTTY and specify the address of the Linux server, and then input the password-less username. You should be brought right into the remote session!
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
