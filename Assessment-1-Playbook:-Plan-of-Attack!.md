@@ -10,7 +10,7 @@ You are on your own for the assessment... open notes and internet, just no open 
 * All VMs in the environment can have one backup a piece to revert to for practicing and/or resetting
 * Make use of the network diagram as needed/if applicable
  
-## Old box vs. new box IPs:
+## Old box vs. new box IPs
 IP Address considerations: The existing IPs don't all cross over cleanly, keep these in mind:
  
 * rw01 (WAN, Ubuntu, 10.0.17.19) --> **traveler (WAN, Windows10, reusing rw01 IP!)**
@@ -52,7 +52,7 @@ Tasks for practicing (see the Assessment Prep Page):
 * Don't forget to look at /var/log/messages to debug firewall issues.
 * Do not try to use the default gateway address 10.0.17.2 as your WAN interface IP address as this will cause problems for other students and might be embarrassing.
 
-# Networking/Config information for reference in new network:  
+# Networking/Config information for reference in new network
 | Hostname | Operating System | Network | IP Address(es) | Subnet Mask | Default Gateway |
 | :------: | :--------------: | :-----: | :------------: | :---------: | :-------------: |
 | traveler | Windows 10 | WAN | 10.0.17.19 | 255.255.255.0 (/24) | 10.0.17.2 |
@@ -68,3 +68,6 @@ Tasks for practicing (see the Assessment Prep Page):
 | fw-mgmt | vyOS | MGMT (eth1) | 172.16.200.2 | 255.255.255.240 (/28) | 172.16.150.3 |
 | log01 | CentOS 7 | MGMT | 172.16.200.10 | 255.255.255.240 (/28) | 172.16.200.2 |
 | mgmt02 | Windows Server 2016 | MGMT | 172.16.200.11 | 255.255.255.240 (/28) | 172.16.200.2 |
+ 
+# Network Diagram
+![screenshot01_10_24_2022](https://user-images.githubusercontent.com/71037439/197446572-f8ad8375-5cdc-4366-9b9a-1c2c1389009c.PNG)
