@@ -38,9 +38,11 @@ commit
 save
 ```
 
-Since firewall zones are currently set up, I opened up the firewalls so that I could update and download nginx on the DMZ network--this is short term and shouldn't stay that way.
-**WAN-to-DMZ open**
-**DMZ-to-WAN open** 
+Since firewall zones are currently set up, I opened up the firewalls so that I could update and download nginx on the DMZ network--this is short term and shouldn't stay that way. 
+
+**WAN-to-DMZ are open temporarily** 
+
+**DMZ-to-WAN are open temporarily** 
  
 On practice (after the firewall has been configured):
 ```
@@ -96,7 +98,7 @@ commit
 ```
 save
 ```
-Once this is set, you should be able to revert the firewalls back to their default deny state and ensure things still work as expected!
+Once this is set, you should be able to revert the firewalls back to their default drop state and ensure things still work as expected!
 
 # Problems and Troubleshooting 
 
