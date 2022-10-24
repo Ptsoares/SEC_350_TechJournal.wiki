@@ -99,14 +99,43 @@ commit
 save
 ```
 Once this is set, you should be able to revert the firewalls back to their default drop state and ensure things still work as expected!
-## Setting up a DHCP server on an Ubuntu box:
+## Setting up a DHCP server on an Ubuntu box: 
+**_Disclaimer: I did this as the last of the three skills practice, I recommend that you start with the Firewall backup, then the Nginx web server, then the password-less SSH, and finish with the DHCP setup due to resource limitations_** 
 
+In order to set up a Ubuntu based DHCP server, we'll need to relocate an existing box (since the new box isn't available yet): 
+ 
+In this case, I'll be "re-wiring" practice from the DMZ network over to the LAN network, where it can be used with wks01. 
+ 
+Start by changing the network adapter in the VM settings, then go into the netplan config file and adjust the IP, netmask, and nameserver. Once that's all set, it should look like this: 
+ 
+![screenshot04_10_23_2022](https://user-images.githubusercontent.com/71037439/197437733-13821fe1-a223-447c-b290-38d9a260c99f.PNG)
+ 
+Don't forget to run `netplan try` and `netplan apply` after reconfiguring the netplan file. 
+ 
+Another good step is to test for connectivity on the box, since we'll need to install DHCP. I pinged Google via hostname and IP to confirm that the connection was established. 
+ 
+```
+sudo apt install isc-dhcp-server
+```
+will install our DHCP service onto the box. 
+ 
+The next step is to edit the DHCP configuration to meet the needs of our network:
+```
+vi /etc/dhcp/dhcpd.conf
+``` 
+We want to edit the subnet, netmask, range, gateway (or "routers" as it's called here), and nameservers (firewall IP). There's no domain name, so delete that line if it exists. I simply uncommented and edited the basic example, since it ensures that the formatting/spacing is correct. The end result should look something like this:
+ 
+![screenshot05_10_23_2022](https://user-images.githubusercontent.com/71037439/197439834-7f97b277-a5ef-4aac-a336-7d409c7e5cac.PNG)
+ 
+Now that the configs have been updated, the service needs to be restarted in order to apply the changes:
+```
+sudo systemctl restart isc-dhcp-server.service
+```
+On the wks01 box, navigate into the network settings and change the settings so that the box is using DHCP! It should get assigned an IP address from the pool that was specified in the config file after restarting. It's a good idea to use `systemctl status isc-dhcp-server.service` after restarting, because you may need to troubleshoot based off of the logs available in `/var/log/syslog`.
 ## Passwordless SSH from Windows to a Linux box 
 Traveler is a Windows system, so it's important that we're familiar with setting up and implementing SSH password-less authentication to the jump box from a windows system. For this practice, we're going to use wks01 and mgmt01 for testing purposes (keep in mind that in the assessment, traveler will need to go through the firewall to get to the jump box on the LAN, and the firewall configuration will need to resemble what's currently set up for the communication between rw01 and jump). 
 ### Set up Windows machine & generate keypair
 On the Windows machine, we need to download two different applications: PuTTY and PuTTYgen. PuTTYgen is used to generate the keypair, and PuTTY is used for the SSH to the Linux box. 
- 
-(May also need to run pageant, TBD) 
  
 Go through the process of generating the key in PuTTYgen, and click "Save private key". 
  
@@ -131,7 +160,7 @@ chmod 700 /home/[PASSWORDLESSUSER]/.ssh
 ```
 chmod 600 /home/[PASSWORDLESSUSER]/.ssh/authorized_keys
 ```
-Now that the user is set up and the public key is in the Linux box, navigate to the location of the public key in the Linux box, and copy the file contents over to the new "authorized_keys" file for the password-less user. 
+Now that the user is set up and the public key is in the Linux box, navigate to the location of the public key in the Linux box, and copy the file contents over to the new "authorized_keys" file for the password-less user. This will append the key so as not to overwrite any existing information, if the user has any other keys being stored.
 ```
 cat [PUBKEYFILENAME] >> /home/[PASSWORDLESSUSER]/.ssh/authorized_keys
 ```
@@ -149,5 +178,3 @@ systemctl restart sshd
  
 Now the private key should be loaded onto the desktop and is theoretically ready for use. Use PuTTY and specify the address of the Linux server, and then input the password-less username. You should be brought right into the remote session!
 # Problems and Troubleshooting 
-
-# Tech Journal Questions 
