@@ -70,4 +70,45 @@ Tasks for practicing (see the Assessment Prep Page):
 | mgmt02 | Windows Server 2016 | MGMT | 172.16.200.11 | 255.255.255.240 (/28) | 172.16.200.2 |
  
 # Network Diagram
-![screenshot01_10_24_2022](https://user-images.githubusercontent.com/71037439/197446572-f8ad8375-5cdc-4366-9b9a-1c2c1389009c.PNG)
+![screenshot01_10_24_2022](https://user-images.githubusercontent.com/71037439/197446572-f8ad8375-5cdc-4366-9b9a-1c2c1389009c.PNG) 
+ 
+# **Assessment Triage Process**
+## Network Interfaces: vSphere
+* Refer to the network map and/or config table for setting each VM to the proper interface (edge01, nginx01, dhcp01, traveler)
+## Hostnames, Networking Boxes: vyOS configure, Netplan, and Control Panel
+* Refer to the network configuration table to set up new boxes, see links below for vyOS (edge01) & netplan (nginx01, dhcp01) configs
+* vyOS setup commands here
+* netplan setup format here
+* Don't forget Windows (traveler) and allowing ICMP packets because of the host firewall
+## Admin/Sudo Users (All Linux boxes)
+* Configure sudo user [USERNAME] on nginx01 and dhcp01, all existing boxes have sudo user already. Reference commands for setup on Ubuntu here
+## Firewall setup to enable internet and traverse boxes
+* All the vyOS commands that need to be copied into edge01 in order, available below: 
+```
+
+```
+## DHCP setup (.100 to .150) & enabling on wks01
+* Refer to the process completed during practice here. IP is the same, so transferring information is straightforward
+## Nginx setup & custom web page
+* Refer to the process completed during practice here. IP is NOT the same, so keep in mind when configuring, look at network map
+## Setup syslog on edge01
+* Refer to the earlier lab here, IPs SHOULD be the same, log01 is supposed to be untouched
+## Jump box setup (Traveler nav. --> edge01 WAN IP --> nginx01 custom test page
+* Refer to the jump box lab here, but keep in mind that we're using a Windows box now **TBD**!!!!!
+## Traveler SSH key based authentication with Jump
+* Refer to the process completed during practice here. IPs are NOT the same, so keep in mind when configuring
+## Configure/add Wazuh Agents onto nginx01 and dhcp01
+* Refer to the notes here from adding the jump box as an agent, since both of these boxes are Ubuntu as well. Watch the IP ADDRESSES
+## Build firewall rules to route LAN devices (wks01, mgmt01) out to internet and webserver (should've been in firewall setup already, double check)
+* Look for firewall rules from LAN to DMZ specific to the webserver
+## Ensure that mgmt01 can SSH nginx01 (open 22/tcp & established connections through LAN to DMZ)
+* See the allow SSH example here
+## Allow ICMP from nginx01 (DMZ) to log01 (MGMT)
+* See the ICMP allow firewall rule here
+## Lockdown firewall (declare firewall zones)
+* Utilize the remaining firewall commands shown below: 
+```
+
+```
+## Testing & troubleshooting
+* Remember to use syslog, check firewall rules, run ping tests, and double check ports/services that are allowed
