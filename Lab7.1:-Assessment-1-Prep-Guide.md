@@ -99,7 +99,47 @@ commit
 save
 ```
 Once this is set, you should be able to revert the firewalls back to their default drop state and ensure things still work as expected!
+## Setting up a DHCP server on an Ubuntu box:
 
+## Passwordless SSH from Windows to a Linux box 
+Traveler is a Windows system, so it's important that we're familiar with setting up and implementing SSH password-less authentication to the jump box from a windows system. For this practice, we're going to use wks01 and mgmt01 for testing purposes (keep in mind that in the assessment, traveler will need to go through the firewall to get to the jump box on the LAN, and the firewall configuration will need to resemble what's currently set up for the communication between rw01 and jump). 
+### Set up Windows machine & generate keypair
+On the Windows machine, we need to download two different applications: PuTTY and PuTTYgen. PuTTYgen is used to generate the keypair, and PuTTY is used for the SSH to the Linux box. 
+ 
+(May also need to run pageant, TBD) 
+ 
+Go through the process of generating the key in PuTTYgen, and click "Save private key". 
+ 
+Use PuTTY to SSH into mgmt01 (or the relevant Linux box) and sign in. When using PuTTY to SSH over to mgmt01 (or applicable Linux box, "right-clicking" inside of the file should paste the contents of your clipboard. This will allow you to insert the public key. Right now it's not too important where the key is, since it'll be moved to the new password less user shortly.
+ 
+As the root user on the Ubuntu box, run the following to create a password-less user, create the directory, file, and set permissions:
+```
+adduser --disabled-password [PASSWORDLESSUSER]
+```
+```
+mkdir /home/[PASSWORDLESSUSER]/.ssh
+```
+```
+touch /home/[PASSWORDLESSUSER]/.ssh/authorized_keys
+```
+```
+chown -R [PASSWORDLESSUSER]:[PASSWORDLESSUSER] /home/[PASSWORDLESSUSER]/.ssh
+```
+```
+chmod 700 /home/[PASSWORDLESSUSER]/.ssh
+```
+```
+chmod 600 /home/[PASSWORDLESSUSER]/.ssh/authorized_keys
+```
+Now that the user is set up and the public key is in the Linux box, navigate to the location of the public key in the Linux box, and copy the file contents over to the new "authorized_keys" file for the password-less user. 
+```
+cat [PUBKEYFILENAME] >> /home/[PASSWORDLESSUSER]/.ssh/authorized_keys
+```
+`cat` the file path above and make sure the key made it over okay.
+ 
+Now that the key has been moved and permissions have been set, the private key needs to be loaded in the desktop using Pageant. Locate where you saved the private key in your file system on the Windows box, and double-click the key. If you added a passphrase for access, you'll be prompted to enter it. 
+ 
+Now the private key should be loaded onto the desktop and is theoretically ready for use. Use PuTTY and specify the address of the Linux server, and then input the password-less user. You should be brought right into the remote session!
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
