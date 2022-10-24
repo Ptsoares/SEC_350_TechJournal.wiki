@@ -125,15 +125,19 @@ vi /etc/dhcp/dhcpd.conf
 ``` 
 We want to edit the subnet, netmask, range, gateway (or "routers" as it's called here), and nameservers (firewall IP). There's no domain name, so delete that line if it exists. I simply uncommented and edited the basic example, since it ensures that the formatting/spacing is correct. The end result should look something like this:
  
-![screenshot05_10_23_2022](https://user-images.githubusercontent.com/71037439/197439834-7f97b277-a5ef-4aac-a336-7d409c7e5cac.PNG)
- 
+![screenshot07_10_23_2022](https://user-images.githubusercontent.com/71037439/197444524-3d88d532-3d3b-449b-b9fe-bde3f5ecb829.PNG)
+
 Now that the configs have been updated, the service needs to be restarted in order to apply the changes:
 ```
 sudo systemctl restart isc-dhcp-server.service
 ```
-On the wks01 box, navigate into the network settings and change the settings so that the box is using DHCP! It should get assigned an IP address from the pool that was specified in the config file after restarting. It's a good idea to use `systemctl status isc-dhcp-server.service` after restarting, because you may need to troubleshoot based off of the logs available in `/var/log/syslog`.
+On the wks01 box, navigate into the network settings and change the settings so that the box is using DHCP! It should get assigned an IP address from the pool that was specified in the config file after restarting. It's a good idea to use `systemctl status isc-dhcp-server.service` after restarting, because you may need to troubleshoot based off of the logs available in `/var/log/syslog`.  
+
+![screenshot06_10_23_2022](https://user-images.githubusercontent.com/71037439/197444322-543433de-6c9d-4c3a-ab07-f9b9352a300c.PNG) 
+
 ## Passwordless SSH from Windows to a Linux box 
-Traveler is a Windows system, so it's important that we're familiar with setting up and implementing SSH password-less authentication to the jump box from a windows system. For this practice, we're going to use wks01 and mgmt01 for testing purposes (keep in mind that in the assessment, traveler will need to go through the firewall to get to the jump box on the LAN, and the firewall configuration will need to resemble what's currently set up for the communication between rw01 and jump). 
+Traveler is a Windows system, so it's important that we're familiar with setting up and implementing SSH password-less authentication to the jump box from a windows system. For this practice, we're going to use wks01 and mgmt01 for testing purposes (keep in mind that in the assessment, traveler will need to go through the firewall to get to the jump box on the LAN, and the firewall configuration will need to resemble what's currently set up for the communication between rw01 and jump).  
+
 ### Set up Windows machine & generate keypair
 On the Windows machine, we need to download two different applications: PuTTY and PuTTYgen. PuTTYgen is used to generate the keypair, and PuTTY is used for the SSH to the Linux box. 
  
@@ -178,3 +182,4 @@ systemctl restart sshd
  
 Now the private key should be loaded onto the desktop and is theoretically ready for use. Use PuTTY and specify the address of the Linux server, and then input the password-less username. You should be brought right into the remote session!
 # Problems and Troubleshooting 
+The majority of the sticking points that I faced in this lab were related to the content that was provided from online resources-- there were a few configuration files that I didn't need to edit in order to get things working, even though the tutorial points to making edits in them. I used the syslog to understand where the system wasn't interpreting things well, and when I saw that the network interface wasn't pairing with the subnet declaration for DHCP, I tried undoing the edits to the additional config file that was mentioned in the tutorial, restarted the DHCP service, and that fixed the issue. Most of the commands for configuring the password-less SSH from Windows to Linux were similar, with the changes coming from using different tools and gestures.
