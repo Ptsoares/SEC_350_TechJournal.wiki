@@ -96,7 +96,7 @@ Tasks for practicing (see the Assessment Prep Page):
 ## Setup syslog on edge01
 * Refer to the earlier lab here, IPs SHOULD be the same, log01 is supposed to be untouched **TBD**!!!!!
 ## Jump box setup (Traveler nav. --> edge01 WAN IP --> nginx01 custom test page
-* Refer to the jump box lab here, but keep in mind that we're using a Windows box now **TBD**!!!!!
+* Refer to the jump box lab [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab6.1:-Port-Forwarding-and-Jump-Boxes#port-forwarding), but keep in mind that we're using a Windows box now
 ## Traveler SSH key based authentication with Jump
 * Refer to the process completed during practice [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab7.1:-Assessment-1-Prep-Guide#passwordless-ssh-from-windows-to-a-linux-box). IPs are NOT the same, so keep in mind when configuring
 ## Configure/add Wazuh Agents onto nginx01 and dhcp01
