@@ -77,34 +77,36 @@ Tasks for practicing (see the Assessment Prep Page):
 * Refer to the network map and/or config table for setting each VM to the proper interface (edge01, nginx01, dhcp01, traveler)
 ## Hostnames, Networking Boxes: vyOS configure, Netplan, and Control Panel
 * Refer to the network configuration table to set up new boxes, see links below for vyOS (edge01) & netplan (nginx01, dhcp01) configs
-* vyOS setup commands here
-* netplan setup format here
-* Don't forget Windows (traveler) and allowing ICMP packets because of the host firewall
+* vyOS setup commands [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab1.1:-Routing-and-DMZ#routing-vyos)
+* change vyOS password using reference [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab2.1:-Syslog-Organization-on-log01#how-to-change-the-default-password-in-vyos)
+* Might want to [update the vyOS firmware](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab4.1:-Network-Firewalls-1#updating-vyos-firmware-on-both-firewalls-to-mitigate-a-logging-flaw) too
+* netplan setup format [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab7.1:-Assessment-1-Prep-Guide#setting-up-nginx-web-server-on-practice)
+* Don't forget [Windows](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab3.2:-Segmentation#configuring-wks01) (traveler) and allowing ICMP packets because of the host firewall
 ## Admin/Sudo Users (All Linux boxes)
-* Configure sudo user [USERNAME] on nginx01 and dhcp01, all existing boxes have sudo user already. Reference commands for setup on Ubuntu here
+* Configure sudo user [USERNAME] on nginx01 and dhcp01, all existing boxes have sudo user already. Reference commands for setup on Ubuntu [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab1.1:-Routing-and-DMZ#change-password-of-default-user-and-added-new-sudouser-to-xubuntu-machine)
 ## Firewall setup to enable internet and traverse boxes
 * All the vyOS commands that need to be copied into edge01 in order, available below: 
 ```
 
 ```
 ## DHCP setup (.100 to .150) & enabling on wks01
-* Refer to the process completed during practice here. IP is the same, so transferring information is straightforward
+* Refer to the process completed during practice [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab7.1:-Assessment-1-Prep-Guide#setting-up-a-dhcp-server-on-an-ubuntu-box). IP is the same, so transferring information is straightforward
 ## Nginx setup & custom web page
-* Refer to the process completed during practice here. IP is NOT the same, so keep in mind when configuring, look at network map
+* Refer to the process completed during practice [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab7.1:-Assessment-1-Prep-Guide#setting-up-nginx-web-server-on-practice). IP is NOT the same, so keep in mind when configuring, look at network map
 ## Setup syslog on edge01
-* Refer to the earlier lab here, IPs SHOULD be the same, log01 is supposed to be untouched
+* Refer to the earlier lab here, IPs SHOULD be the same, log01 is supposed to be untouched **TBD**!!!!!
 ## Jump box setup (Traveler nav. --> edge01 WAN IP --> nginx01 custom test page
 * Refer to the jump box lab here, but keep in mind that we're using a Windows box now **TBD**!!!!!
 ## Traveler SSH key based authentication with Jump
-* Refer to the process completed during practice here. IPs are NOT the same, so keep in mind when configuring
+* Refer to the process completed during practice [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab7.1:-Assessment-1-Prep-Guide#passwordless-ssh-from-windows-to-a-linux-box). IPs are NOT the same, so keep in mind when configuring
 ## Configure/add Wazuh Agents onto nginx01 and dhcp01
-* Refer to the notes here from adding the jump box as an agent, since both of these boxes are Ubuntu as well. Watch the IP ADDRESSES
+* Refer to the notes [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab6.1:-Port-Forwarding-and-Jump-Boxes#wazuh-agent-on-jump) from adding the jump box as an agent, since both of these boxes are Ubuntu as well. Watch the IP ADDRESSES
 ## Build firewall rules to route LAN devices (wks01, mgmt01) out to internet and webserver (should've been in firewall setup already, double check)
 * Look for firewall rules from LAN to DMZ specific to the webserver
 ## Ensure that mgmt01 can SSH nginx01 (open 22/tcp & established connections through LAN to DMZ)
-* See the allow SSH example here
+* See the allow SSH example [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab6.1:-Port-Forwarding-and-Jump-Boxes#return-to-fw01-and-change-the-lan-to-dmz-firewall-rules-to-ensure-that-mgmt01-can-ssh-into-any-server-on-the-dmz)
 ## Allow ICMP from nginx01 (DMZ) to log01 (MGMT)
-* See the ICMP allow firewall rule here
+* See the ICMP allow firewall rule [here](https://github.com/Ptsoares/SEC_350_TechJournal/wiki/Lab4.1:-Network-Firewalls-1#lan-to-mgmt), note that the firewall zone is wrong, so check firewall names and IPs, etc.
 ## Lockdown firewall (declare firewall zones)
 * Utilize the remaining firewall commands shown below: 
 ```
