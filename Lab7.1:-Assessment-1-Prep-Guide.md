@@ -58,9 +58,9 @@ Default page:
 Inside of this page, use HTML to set up a custom web page:
 ```
 <html>
-<head>
+<title>
 [USER]'s nginx webserver
-</head>
+</title>
 <body>
 Welcome to [USER]'s nginx webserver!
 </body>
@@ -88,12 +88,15 @@ set firewall name LAN-to-DMZ rule 25 destination address 172.16.50.5
 set firewall name LAN-to-DMZ rule 25 protocol tcp
 ```
 ```
+set firewall name LAN-to-DMZ rule 25 source address 172.16.150.10
+```
+```
 commit
 ```
 ```
 save
 ```
-
+Once this is set, you should be able to revert the firewalls back to their default deny state and ensure things still work as expected!
 
 # Problems and Troubleshooting 
 
