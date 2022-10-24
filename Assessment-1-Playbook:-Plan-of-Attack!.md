@@ -55,7 +55,7 @@ Tasks for practicing (see the Assessment Prep Page):
 # Networking/Config information for reference in new network
 | Hostname | Operating System | Network | IP Address(es) | Subnet Mask | Default Gateway |
 | :------: | :--------------: | :-----: | :------------: | :---------: | :-------------: |
-| traveler | Windows 10 | WAN | 10.0.17.19 | 255.255.255.0 (/24) | 10.0.17.2 |
+| traveler | Windows 10 | WAN | 10.0.17.205 | 255.255.255.0 (/24) | 10.0.17.2 |
 | edge01 | vyOS | WAN (eth0) | 10.0.17.119 | 255.255.255.0 (/24) | 10.0.17.2 |
 | edge01 | vyOS | DMZ (eth1) | 172.16.50.2 | 255.255.255.248 (/29) | 10.0.17.2 |
 | edge01 | vyOS | LAN (eth2) | 172.16.150.2 | 255.255.255.0 (/24) | 10.0.17.2 |
