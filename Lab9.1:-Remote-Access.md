@@ -46,7 +46,57 @@ Copy the public key generated on edge01 over to traveler and insert under the pe
  
 Set the allowed IPs to represent the wg network and the mgmt network. Finally, set the endpoint to the WAN IP of edge01. See the screenshot below for reference:
 ![image](https://user-images.githubusercontent.com/71037439/199047547-451ab035-be43-4947-a20b-eda88375a546.png)
+## Firewalls
+Two more network firewalls need to be created now that there's a new interface. 
+### VPN-TO-LAN
+```
+set firewall name VPN-to-LAN default-action drop
+```
+```
+set firewall name VPN-to-LAN rule 1 action accept
+```
+```
+set firewall name VPN-to-LAN rule 1 state established enable
+```
+```
+set firewall name VPN-to-LAN rule 10 description "Allow Traveler-->mgmt02 via tcp/3389"
+```
+```
+set firewall name VPN-to-LAN rule 10 action accept
+```
+```
+set firewall name VPN-to-LAN rule 10 source address 10.0.99.100
+```
+```
+set firewall name VPN-to-LAN rule 10 destination address 172.16.200.11
+```
+```
+set firewall name VPN-to-LAN rule 10 protocol tcp
+```
+```
+set firewall name VPN-to-LAN rule 10 destination port 3389
+```
+### LAN-TO-VPN
 
+### VPN Zone
+We need to create a new zone policy for the wg0 interface and relate it to the LAN:
+```
+set zone-policy zone VPN interface wg0
+```
+```
+set zone-policy zone VPN from LAN firewall name LAN-to-VPN
+```
+### LAN Zone
+Now that the LAN interface is related, we need to establish a relation in the other direction:
+```
+set zone-policy zone LAN from VPN firewall name VPN-to-LAN
+```
+### LAN-TO-MGMT
+
+## RDP
+
+
+Now that the VPN tunnel is set up, we need to make it useful by editing the firewall rules.
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
