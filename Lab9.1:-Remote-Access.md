@@ -50,6 +50,9 @@ Set the allowed IPs to represent the wg network and the mgmt network. Finally, s
 Two more network firewalls need to be created now that there's a new interface. 
 ### VPN-TO-LAN
 ```
+configure
+```
+```
 set firewall name VPN-to-LAN default-action drop
 ```
 ```
@@ -76,20 +79,61 @@ set firewall name VPN-to-LAN rule 10 protocol tcp
 ```
 set firewall name VPN-to-LAN rule 10 destination port 3389
 ```
+```
+commit
+```
+```
+save
+```
 ### LAN-TO-VPN
-
+```
+configure
+```
+```
+set firewall name LAN-to-VPN default-action drop
+```
+```
+set firewall name LAN-to-VPN rule 1 action accept
+```
+```
+set firewall name LAN-to-VPN rule 1 state established enable
+```
+```
+commit
+```
+```
+save
+```
 ### VPN Zone
 We need to create a new zone policy for the wg0 interface and relate it to the LAN:
+```
+configure
+```
 ```
 set zone-policy zone VPN interface wg0
 ```
 ```
 set zone-policy zone VPN from LAN firewall name LAN-to-VPN
 ```
+```
+commit
+```
+```
+save
+```
 ### LAN Zone
 Now that the LAN interface is related, we need to establish a relation in the other direction:
 ```
+configure
+```
+```
 set zone-policy zone LAN from VPN firewall name VPN-to-LAN
+```
+```
+commit
+```
+```
+save
 ```
 ### LAN-TO-MGMT
 
