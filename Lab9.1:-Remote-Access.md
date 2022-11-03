@@ -166,4 +166,4 @@ In order to configure RDP between Traveler and mgmt02, we need to adjust the set
 ### edge01
 [Week 10 config](https://github.com/Ptsoares/SEC_350_TechJournal/blob/main/edge01-config.week10.txt)
 ### fw-mgmt
-[Week 10 config (mgmt)]()
+[Week 10 config (mgmt)](https://github.com/Ptsoares/SEC_350_TechJournal/blob/main/fw-mgmt.config.week10.txt)
