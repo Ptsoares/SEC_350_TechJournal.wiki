@@ -137,22 +137,22 @@ save
 ```
 ### LAN-TO-MGMT
 ```
-set firewall name LAN-to-MGMT rule 20 action accept 
+set firewall name LAN-to-MGMT rule 30 action accept 
 ```
 ```
-set firewall name LAN-to-MGMT rule 20 description "Allow Traveler->mgmt02 via tcp/3389"
+set firewall name LAN-to-MGMT rule 30 description "Allow Traveler->mgmt02 via tcp/3389"
 ```
 ```
-set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.11
+set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.11
 ```
 ```
-set firewall name LAN-to-MGMT rule 20 destination port 3389
+set firewall name LAN-to-MGMT rule 30 destination port 3389
 ```
 ```
-set firewall name LAN-to-MGMT rule 20 protocol tcp
+set firewall name LAN-to-MGMT rule 30 protocol tcp
 ```
 ```
-set firewall name LAN-to-MGMT rule 20 source address 10.0.99.100
+set firewall name LAN-to-MGMT rule 30 source address 10.0.99.100
 ```
 ```
 commit
@@ -161,7 +161,7 @@ commit
 save
 ```
 ## RDP
-
+**_Stopped Here, TBC_**
 
 # Problems and Troubleshooting 
 
