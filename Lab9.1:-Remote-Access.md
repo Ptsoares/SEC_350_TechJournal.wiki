@@ -162,3 +162,8 @@ save
 ```
 ## RDP
 In order to configure RDP between Traveler and mgmt02, we need to adjust the settings on the management box after the firewall is configured. This is achieved by navigating to the "Control Panel", then "System and Security", and "Allow remote access". The easiest way to do this for the named administrative user is to be logged in as the named admin user when working on this process. Once you've opened the "System Properties" window, select "Allow remote connections to this computer" and when you click "Select Users..." you should see a message that states "[ADMINUSER] already has access." If this is the case, select "OK" then "Apply" and then "OK" again to apply your changes. It should now be possible to run remote desktop from Traveler, log in as the named admin user, and access mgmt02 from the edge of the network.
+## Firewall Configs
+### edge01
+[Week 10 config](https://github.com/Ptsoares/SEC_350_TechJournal/blob/main/edge01-config.week10.txt)
+### fw-mgmt
+[Week 10 config (mgmt)]()
