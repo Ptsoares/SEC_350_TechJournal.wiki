@@ -136,11 +136,33 @@ commit
 save
 ```
 ### LAN-TO-MGMT
-**STOPPED HERE, TBC**
+```
+set firewall name LAN-to-MGMT rule 20 action accept 
+```
+```
+set firewall name LAN-to-MGMT rule 20 description "Allow Traveler->mgmt02 via tcp/3389"
+```
+```
+set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.11
+```
+```
+set firewall name LAN-to-MGMT rule 20 destination port 3389
+```
+```
+set firewall name LAN-to-MGMT rule 20 protocol tcp
+```
+```
+set firewall name LAN-to-MGMT rule 20 source address 10.0.99.100
+```
+```
+commit
+```
+```
+save
+```
 ## RDP
 
 
-Now that the VPN tunnel is set up, we need to make it useful by editing the firewall rules.
 # Problems and Troubleshooting 
 
 # Tech Journal Questions 
