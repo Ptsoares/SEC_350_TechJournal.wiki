@@ -40,7 +40,7 @@ You should only be able to access this system from mgmt01 using ssh, this will r
  
 Let's start with the local firewall commands--from the ca box, we need to use firewalld to set some firewall rules to only allow SSH from mgmt01:
 ```
---firewall-cmd --add-rich-rule='rule family=ipv4 source address=172.16.150.10/24 service name=ssh log prefix="SSH Logs" level="notice" accept' --permanent
+firewall-cmd --add-rich-rule='rule family=ipv4 source address=172.16.150.10/24 service name=ssh log prefix="SSH Logs" level="notice" accept' --permanent
 ```
 ## Linux CA
 ### Using easy-rsa package to create a Linux Certificate Authority
