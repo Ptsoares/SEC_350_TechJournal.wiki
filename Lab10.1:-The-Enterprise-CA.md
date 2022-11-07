@@ -12,7 +12,19 @@ In order to add wks01 to the domain, there needs to be a new firewall rule on fw
 configure
 ```
 ```
-
+set firewall name LAN-to-MGMT rule 35 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 35 description "Allow LAN addresses -> DC"
+```
+```
+set firewall name LAN-to-MGMT rule 35 destination address 172.16.200.11
+```
+```
+set firewall name LAN-to-MGMT rule 35 source address 172.16.150.0/24
+```
+```
+set firewall name LAN-to-MGMT rule 35 protocol tcp
 ```
 ```
 commit
