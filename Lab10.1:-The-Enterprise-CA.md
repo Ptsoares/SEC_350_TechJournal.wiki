@@ -49,6 +49,11 @@ Test to see that the system is still running properly with:
 ```
 systemctl status firewalld
 ```
+Make sure to enable the firewall service too:
+```
+systemctl enable firewalld
+```
+
 ## Linux CA
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
