@@ -1,14 +1,25 @@
 # Lab Summary 
 ![image](https://user-images.githubusercontent.com/71037439/200351266-3d35114e-1728-42e6-a8cb-91e1e8bcb670.png)
-
 # Useful Commands and Instructions 
 ## AD/DNS
 ### Configure mgmt02 to be a Windows Domain Controller (yourname.local)
 Navigate to server manager on mgmt02. In server manager, select "Manage" in the taskbar, and then ensure you're using role-based or feature-based installation. Select mgmt02 as the server to install roles and features. On the next page, check the box next to "Active Directory Domain Services", and go through the installation process. Once this has completed, navigate to the flag in the taskbar, select it, and click the link titled "Promote this server to a domain controller". Since we're creating the domain, choose "Add a new forest" as the deployment operation. Remember that we're using yourname.local as the naming convention. Then, you'll be prompted to enter a Directory Services Restore Mode (DSRM) password--make sure to make note of this as it's critical for recovery should things go wrong. Keep the remaining settings at their default if this is the first domain controller being added to the network. The server should restart following installation, and you'll be prompted to login again.
 ### Configure forward and reverse dns records for all your hosts except for traveler and wks1
-
+Open server manager on mgmt02, select DNS from the sidebar, right-click the server, and open DNS Manager. From here, we're going to add A and PTR records for each of the hosts on the network, with the exception of traveler and wks01. Start by navigating to the yourname.local folder under the Forward Lookup Zones folder, and select "New Host (A or AAAA)..." which will open a window that requests the hostname, IP address, PTR records, etc. When adding the firewalls, make sure to specify the LAN address for edge01, and the MGMT address for fw-mgmt. After you've added all the relevant A records, navigate to the "Reverse Lookup Zones" folder, right-click, and add a new zone. You'll use all of the defaults, and input each of the network addresses as different zones (DMZ, LAN, and MGMT). Once these have been added, return to the Forward Lookup Zones folder, and double-click on each A record, and make sure the "Add associated PTR record" option is unselected and then re-selected, and hit "Apply" then "OK". This will add PTR records for each of the hosts. Refresh the DNS Manager and check the "Reverse Lookup Zones" folder to ensure the PTR records were added.
 ### Join wks1 to the domain
+In order to add wks01 to the domain, there needs to be a new firewall rule on fw-mgmt. This will require an initially permissive set of LAN-to-MGMT rules such that the 172.16.150.0/24 subnet can initiate connections to the DC. Once you've navigated to the fw-mgmt box, use the following to open up a connection between the LAN and the DC:
+```
+configure
+```
+```
 
+```
+```
+commit
+```
+```
+save
+```
 ## CA
 ### Networking/configuring Rocky Linux
 
