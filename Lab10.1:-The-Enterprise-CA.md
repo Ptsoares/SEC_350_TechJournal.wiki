@@ -32,11 +32,16 @@ save
 Now that the firewall rule has been added to allow connections between the LAN network and the DC, we can add the wks01 box to the domain. Navigate to wks01, open the control panel, adjust the network settings to point to the new DNS, and point to mgmt02 IP. Once you've added/applied the new setting, return to the control panel -> System and Security -> System -> Change settings ->  Change -> Member of "Domain", and specify yourname.local. 
 ## CA
 ### Networking/configuring Rocky Linux
-
+Set the network adapter to the MGMT network, and logon with default credentials. Use `nmtui` to configure the network settings. Set DNS to the new DC, make sure to change the hostname to ca-yourname, and reboot to apply changes. Now, reset the default password for root, and add a named admin user account. Once this is taken care of, make sure to add the new A and associated PTR record in DNS manager on the DC.
 ### Firewall configuration
 You should only be able to access this system from mgmt01 using ssh, this will require host firewall changes on ca  and on fw-mgmt to include 
-* host rich firewall rules that restrict by source address and destination port/protocol.
-* a LAN-to-MGMT rule for CA management from mgmt01
+* Host rich firewall rules that restrict by source address and destination port/protocol.
+* A LAN-to-MGMT rule for CA management from mgmt01 
+ 
+Let's start with the local firewall commands--from the ca box, we need to use firewalld to set some firewall rules to only allow SSH from mgmt01:
+```
+--firewall-cmd --add-rich-rule='rule family=ipv4 source address=172.16.150.10/24 service name=ssh log prefix="SSH Logs" level="notice" accept' --permanent
+```
 ## Linux CA
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
