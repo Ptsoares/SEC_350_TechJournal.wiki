@@ -53,7 +53,8 @@ Make sure to enable the firewall service too:
 ```
 systemctl enable firewalld
 ```
-
+The next step in setting up the firewalls is to configure the network firewall (LAN-to-MGMT) again to allow CA management from mgmt01.
+**_Stopped Here_**
 ## Linux CA
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
