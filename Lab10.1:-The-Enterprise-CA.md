@@ -24,7 +24,7 @@ set firewall name LAN-to-MGMT rule 35 destination address 172.16.200.11
 set firewall name LAN-to-MGMT rule 35 source address 172.16.150.0/24
 ```
 ```
-set firewall name LAN-to-MGMT rule 35 protocol tcp
+set firewall name LAN-to-MGMT rule 35 protocol tcp_udp
 ```
 ```
 commit
@@ -32,6 +32,7 @@ commit
 ```
 save
 ```
+Now that the firewall rule has been added to allow connections between the LAN network and the DC, we can add the wks01 box to the domain. Navigate to wks01, open the control panel, adjust the network settings to point to the new DNS, and point to mgmt02 IP. Once you've added/applied the new setting, return to the control panel -> System and Security -> System -> Change settings ->  Change -> Member of "Domain", and specify yourname.local. 
 ## CA
 ### Networking/configuring Rocky Linux
 
@@ -51,5 +52,5 @@ You should only be able to access this system from mgmt01 using ssh, this will r
 ### Ensure that nginx's "Common name" matches the the name in DNS
 
 # Problems and Troubleshooting 
-
+I was having trouble joining wks01 to the domain, and the issue was that the firewall rule on fw-mgmt needed to allow UDP connections as well as TCP, so the format of `tcp_udp` was necessary.
 # Tech Journal Questions 
