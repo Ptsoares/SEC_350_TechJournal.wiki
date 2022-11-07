@@ -24,9 +24,6 @@ set firewall name LAN-to-MGMT rule 35 destination address 172.16.200.11
 set firewall name LAN-to-MGMT rule 35 source address 172.16.150.0/24
 ```
 ```
-set firewall name LAN-to-MGMT rule 35 protocol tcp_udp
-```
-```
 commit
 ```
 ```
@@ -52,5 +49,5 @@ You should only be able to access this system from mgmt01 using ssh, this will r
 ### Ensure that nginx's "Common name" matches the the name in DNS
 
 # Problems and Troubleshooting 
-I was having trouble joining wks01 to the domain, and the issue was that the firewall rule on fw-mgmt needed to allow UDP connections as well as TCP, so the format of `tcp_udp` was necessary.
+I was having trouble joining wks01 to the domain, and the issue was that the firewall rule on fw-mgmt needed to open up more in terms of protocols. In this case, removing the protocol specification when setting up the firewall rule helped.
 # Tech Journal Questions 
