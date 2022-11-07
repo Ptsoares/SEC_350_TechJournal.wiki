@@ -42,6 +42,13 @@ Let's start with the local firewall commands--from the ca box, we need to use fi
 ```
 firewall-cmd --add-rich-rule='rule family=ipv4 source address=172.16.150.10/24 service name=ssh log prefix="SSH Logs" level="notice" accept' --permanent
 ```
+```
+firewall-cmd --reload
+```
+Test to see that the system is still running properly with:
+```
+systemctl status firewalld
+```
 ## Linux CA
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
