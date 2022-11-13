@@ -91,9 +91,41 @@ sudo yum install epel-release
 sudo yum install easy-rsa
 ```
 Once these were all set, I returned the network adapter to the MGMT network, and reset the network settings I'd adjusted in nmtui.
-
-
 ### Using easy-rsa package to create a Linux Certificate Authority
+As the named sudo user on the CA box run the following:
+
+Create the new directory **without sudo**:
+```
+mkdir ~/easy-rsa
+```
+Create a symlink to point from the directory we just created to the package files that were installed earlier:
+```
+ln -s /usr/share/easy-rsa/3/* ~/easy-rsa/
+```
+Restrict access to the PKI directory:
+```
+chmod 700 /home/[USER]/easy-rsa
+```
+Initialize the PKI inside the directory:
+```
+cd ~/easy-rsa
+```
+```
+./easy-rsa init-pki
+```
+This should respond with a message that the initialization is complete, and now a CA can be created. It'll also specify the directory location. 
+ 
+Now, create a vars file in the easy-rsa directory, and fill it out to resemble the following:
+```
+set_var EASYRSA_REQ_COUNTRY   "US"
+set_var EASYRSA_REQ_PROVINCE  "Vermont"
+set_var EASYRSA_REQ_CITY      "Burlington"
+set_var EASYRSA_REQ_ORG       "Champlain College"
+set_var EASYRSA_REQ_EMAIL     "admin@sec350.net"
+set_var EASYRSA_REQ_OU        "SEC350"
+set_var EASYRSA_ALGO          "ec"
+set_var EASYRSA_DIGEST        "sha512"
+```
 ## Nginx
 ### Create a key and certificate signing request on nginx
 ### Transfer the csr from nginx to ca
