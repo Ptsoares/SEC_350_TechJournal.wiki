@@ -79,10 +79,20 @@ commit
 save
 ```
 ## Linux CA
-On the CA box, the first thing to do is check if OpenSSL is installed--this is done with the following command (you should be shown the version number):
+The CA box isn't currently set up to allow access to the internet (can ping the internal network however). In  order to change this, the firewall needs to be temporarily opened so that packages can be installed on the box--sadly there are no other Rocky or Cent distros available on the network we can SCP packages from directly to divert this issue.  
+ 
+The easiest way to do this at the moment is to... Change the network adapter :( 
+ 
+I changed the CA box to the LAN network adapter, quickly set the IP to a LAN address + the default gateway, then I installed the following:
 ```
-rpm -qa openssl
+sudo yum install epel-release
 ```
+```
+sudo yum install easy-rsa
+```
+Once these were all set, I returned the network adapter to the MGMT network, and reset the network settings I'd adjusted in nmtui.
+
+
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
 ### Create a key and certificate signing request on nginx
