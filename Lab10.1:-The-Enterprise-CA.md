@@ -115,7 +115,7 @@ cd ~/easy-rsa
 ```
 This should respond with a message that the initialization is complete, and now a CA can be created. It'll also specify the directory location. 
  
-Now, create a vars file in the easy-rsa directory, and fill it out to resemble the following:
+Now, create a file called "vars" in the easy-rsa directory, and fill it out to resemble the following:
 ```
 set_var EASYRSA_REQ_COUNTRY   "US"
 set_var EASYRSA_REQ_PROVINCE  "Vermont"
@@ -126,6 +126,13 @@ set_var EASYRSA_REQ_OU        "SEC350"
 set_var EASYRSA_ALGO          "ec"
 set_var EASYRSA_DIGEST        "sha512"
 ```
+Once you've finished writing the config file, run the following. You'll be prompted to enter a passphrase, keep track of this:
+```
+./easyrsa build-ca
+```
+You'll also be prompted to enter a common name--make sure this reflects the DNS name for the box.
+ 
+Also note that the ca.crt file and ca.key file can be located in `~/easy-rsa/pki/ca.crt` and `~/easy-rsa/pki/private/ca.key`, respectively.
 ## Nginx
 ### Create a key and certificate signing request on nginx
 ### Transfer the csr from nginx to ca
