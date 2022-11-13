@@ -53,8 +53,31 @@ Make sure to enable the firewall service too:
 ```
 systemctl enable firewalld
 ```
-The next step in setting up the firewalls is to configure the network firewall (LAN-to-MGMT) again to allow CA management from mgmt01.
-**_Stopped Here_**
+The next step in setting up the firewalls is to configure the network firewall on fw-mgmt (LAN-to-MGMT) again to allow CA management from mgmt01.
+```
+set firewall name LAN-to-MGMT rule 40 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 40 description "Allow MGMT01->SSH->CA"
+```
+```
+set firewall name LAN-to-MGMT rule 40 destination address 172.16.200.12
+```
+```
+set firewall name LAN-to-MGMT rule 40 source address 172.16.150.10
+```
+```
+set firewall name LAN-to-MGMT rule 40 destination port 22
+```
+```
+set firewall name LAN-to-MGMT rule 40 protocol tcp
+```
+```
+commit
+```
+```
+save
+```
 ## Linux CA
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
