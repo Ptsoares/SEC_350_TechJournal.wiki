@@ -79,6 +79,10 @@ commit
 save
 ```
 ## Linux CA
+On the CA box, the first thing to do is check if OpenSSL is installed--this is done with the following command (you should be shown the version number):
+```
+rpm -qa openssl
+```
 ### Using easy-rsa package to create a Linux Certificate Authority
 ## Nginx
 ### Create a key and certificate signing request on nginx
