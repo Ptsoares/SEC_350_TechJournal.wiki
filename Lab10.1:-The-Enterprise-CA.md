@@ -164,6 +164,7 @@ sudo update-ca-certificates
 This will allow the nginx server to trust the certificates that have been signed by the CA. 
  
 _**PENDING DELETION START**_
+ 
 ~~Now that this has been completed, we can move onto importing the signed nginx certificate. The private key that was generated for nginx must be copied to the `/etc/ssl/private` directory. Navigate to the location of the private key (in my case the sudouser's home directory):~~
 ```
 cp nginx.key /etc/ssl/private/nginx.key
