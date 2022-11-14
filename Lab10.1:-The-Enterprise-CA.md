@@ -151,14 +151,21 @@ This should have an output that the request has been successfully imported and t
 ```
 ./easyrsa sign-req server [SERVERNAME]
 ```
-The filepath of the signed .crt should be specified in the file output (note that you need to accept the creation and enter in the password if applicable). In this case, the filepath to locate the newly generated certificate is: 
+The filepath of the signed .crt should be specified in the file output (note that you need to accept the creation and enter in the password if applicable). In this case, the filepath to locate the newly generated signed certificate is: 
 
 `/home/[NAMEDSUDOUSER]/easy-rsa/pki/issued/[SERVERNAME].crt` 
  
 This file needs to be returned to the nginx server now that it's been signed.
 ### Return the signed certificate to nginx
+The CA certificate (the one that we created much earlier, not the one we just made above) still needs to be copied onto the nginx server, so we're going to start with that. While ssh'd onto both the CA box and the nginx server, navigate to `/usr/local/share/ca-certificates/` on nginx, create a file called "ca.crt" and paste the contents of the ca.crt file from the CA box into this file. Write the file, and then import the certificate with:
+```
+sudo update-ca-certificates
+```
+This will allow the nginx server to trust the certificates that have been signed by the CA. 
+ 
+Now that this has been completed, we can move onto importing the signed nginx certificate.
 ### Configure nginx for ssl
-### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority.
+### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file. On nginx, 
 ### Ensure that nginx's "Common name" matches the the name in DNS
 
 # Problems and Troubleshooting 
