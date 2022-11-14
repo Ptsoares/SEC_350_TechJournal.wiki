@@ -135,8 +135,27 @@ You'll also be prompted to enter a common name--make sure this reflects the DNS 
 Also note that the ca.crt file and ca.key file can be located in `~/easy-rsa/pki/ca.crt` and `~/easy-rsa/pki/private/ca.key`, respectively.
 ## Nginx
 ### Create a key and certificate signing request on nginx
-### Transfer the csr from nginx to ca
-### Sign the nginx certificate
+```
+openssl req -new -newkey rsa:2048 -nodes -keyout [SERVERNAME].key -out [SERVERNAME].csr
+```
+after running this command you'll need to answer some questions, namely the ones that were filled out earlier while creating the "vars" file on the CA box. You'll also have the option of entering a password and a company name. I entered a password, and skipped the company name. Again, remember to use the DNS name for the common name entry! 
+### Transfer the csr from nginx to ca, sign the nginx certificate
+Assuming you're ssh'd into the nginx box from mgmt01, you can `cat` the .csr file and copy/paste it into the other ssh session running on mgmt01 that's connected to the CA box. I created a file in the `tmp` directory titled "[SERVERNAME]-server.req" and pasted the .csr there. Once this has happened, the file can be signed:
+```
+cd ~/easy-rsa
+```
+```
+./easyrsa import-req /tmp/[FILENAME].req [SERVERNAME]
+```
+This should have an output that the request has been successfully imported and the name can be used for signing operations.
+```
+./easyrsa sign-req server [SERVERNAME]
+```
+The filepath of the signed .crt should be specified in the file output (note that you need to accept the creation and enter in the password if applicable). In this case, the filepath to locate the newly generated certificate is: 
+
+`/home/[NAMEDSUDOUSER]/easy-rsa/pki/issued/[SERVERNAME].crt` 
+ 
+This file needs to be returned to the nginx server now that it's been signed.
 ### Return the signed certificate to nginx
 ### Configure nginx for ssl
 ### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority.
