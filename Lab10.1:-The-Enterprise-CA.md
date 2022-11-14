@@ -205,7 +205,11 @@ cd /etc/nginx/sites-available
 ```
 vi default
 ``` 
+Here's the edits to the config file currently: 
 
+![Screenshot 2022-11-13 223300](https://user-images.githubusercontent.com/71037439/201569557-46f57514-2cd8-4679-8d6b-07f1dc1690dc.png)
+ 
+Note that the server block on top is the default setup with port 80 initialized, and I added the redirect to HTTPS from HTTP. The second server block shown was added onto the default.
 ### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file.
 
 # Problems and Troubleshooting 
