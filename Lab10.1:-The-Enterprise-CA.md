@@ -211,7 +211,7 @@ Here's the edits to the config file currently:
  
 Note that the server block on top is the default setup with port 80 initialized, and I added the redirect to HTTPS from HTTP. The second server block shown was added onto the default.
 ### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file.
-
+For this step I copied the ca.crt file to clipboard and pasted the contents into notepad, saving the file under the original name, and placing it on the desktop for ease of access. Once this was completed, I double-clicked the certificate, then selected "Install Certificate..."-> Local Machine -> "Yes" -> "Place all certificates in the following store" -> "Browse" -> "Trusted Root Certification Authorities" -> "OK" -> "Next" -> "Finish" -> "OK".
 # Problems and Troubleshooting 
 I was having trouble joining wks01 to the domain, and the issue was that the firewall rule on fw-mgmt needed to open up more in terms of protocols. In this case, removing the protocol specification when setting up the firewall rule helped.
-# Tech Journal Questions 
+Despite figuring out all of the firewall commands, setting up the root certificate on the Windows workstation, and generating all of the certificate authority files, I'm still having issues with configuration files that are making it difficult to access the nginx server appropriately. I'll revisit these resources later with some additional eyes and a fresh approach.
