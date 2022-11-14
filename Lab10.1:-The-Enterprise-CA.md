@@ -182,10 +182,10 @@ ssl_certificate /etc/ssl/certs/nginx01-parker.crt;
 
 ssl_certificate_key /etc/ssl/private/nginx.key;
 ```
-~~Write and quit out of the file, and then restart nginx:~~
+Write and quit out of the file, and then restart nginx:~~
 ```
 systemctl restart nginx
-```
+```~~
 _**PENDING DELETION END**_
 ### Configure nginx for ssl
 Check to see if openssl is installed on nginx:
