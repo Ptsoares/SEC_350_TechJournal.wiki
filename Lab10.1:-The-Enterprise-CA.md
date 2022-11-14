@@ -209,7 +209,25 @@ Here's the edits to the config file currently:
 
 ![Screenshot 2022-11-13 223300](https://user-images.githubusercontent.com/71037439/201569557-46f57514-2cd8-4679-8d6b-07f1dc1690dc.png)
  
-Note that the server block on top is the default setup with port 80 initialized, and I added the redirect to HTTPS from HTTP. The second server block shown was added onto the default.
+Note that the server block on top is the default setup with port 80 initialized, and I added the redirect to HTTPS from HTTP. The second server block shown was added onto the default. 
+### firewall configuration (allow 443)
+LAN-to-DMZ will not allow port 443 traffic as currently configured--we need to add a rule to allow ssl traffic:
+```
+set firewall name LAN-to-DMZ rule 20 action accept
+```
+```
+set firewall name LAN-to-DMZ rule 20 description "Allow wks01 -> 443/tcp -> nginx"
+```
+```
+set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.5
+```
+```
+set firewall name LAN-to-DMZ rule 20 destination port 443
+```
+```
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+```
+If you wanted to access the webserver from Traveler, the NAT destination address would need to be change to reflect the new port as well (out of scope for this lab).
 ### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file.
 For this step I copied the ca.crt file to clipboard and pasted the contents into notepad, saving the file under the original name, and placing it on the desktop for ease of access. Once this was completed, I double-clicked the certificate, then selected "Install Certificate..."-> Local Machine -> "Yes" -> "Place all certificates in the following store" -> "Browse" -> "Trusted Root Certification Authorities" -> "OK" -> "Next" -> "Finish" -> "OK".
 # Problems and Troubleshooting 
