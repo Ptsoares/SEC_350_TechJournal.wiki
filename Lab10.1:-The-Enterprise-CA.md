@@ -163,8 +163,39 @@ sudo update-ca-certificates
 ```
 This will allow the nginx server to trust the certificates that have been signed by the CA. 
  
-Now that this has been completed, we can move onto importing the signed nginx certificate.
+_**PENDING DELETION START**_
+Now that this has been completed, we can move onto importing the signed nginx certificate. The private key that was generated for nginx must be copied to the `/etc/ssl/private` directory. Navigate to the location of the private key (in my case the sudouser's home directory):
+```
+cp nginx.key /etc/ssl/private/nginx.key
+```
+This will copy over the private key to the new directory--step one of utilizing the signed certificate. Now, we need to move the signed certificate into the `/etc/ssl/certs` directory just like the "ca.crt". 
+ 
+Next, open the configuration file for nginx, where the server is going to point to the certificates:
+
+```
+vi /etc/nginx/sites-available/default
+```
+Uncomment the two listen lines under "SSL configuration". Underneath these two lines, add the following:
+```
+ssl_certificate /etc/ssl/certs/nginx01-parker.crt;
+
+ssl_certificate_key /etc/ssl/private/nginx.key;
+```
+Write and quit out of the file, and then restart nginx:
+```
+systemctl restart nginx
+```
+_**PENDING DELETION END**_
 ### Configure nginx for ssl
+Check to see if openssl is installed on nginx:
+```
+apt install openssl
+```
+You'll be notified if it already exists. Now, make the `ssl` directory:
+```
+mkdir /etc/nginx/ssl
+```
+Copy the signed certificate and the server key to the directory:
 
 ### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file.
 
