@@ -165,8 +165,8 @@ This will allow the nginx server to trust the certificates that have been signed
  
 Now that this has been completed, we can move onto importing the signed nginx certificate.
 ### Configure nginx for ssl
-### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file. On nginx, 
-### Ensure that nginx's "Common name" matches the the name in DNS
+
+### wks1: import ca.crt and make sure ca's public certificate is trusted as a Root Certificate Authority. `cat` "ca.crt" in the CA's remote session, and copy the entire file.
 
 # Problems and Troubleshooting 
 I was having trouble joining wks01 to the domain, and the issue was that the firewall rule on fw-mgmt needed to open up more in terms of protocols. In this case, removing the protocol specification when setting up the firewall rule helped.
