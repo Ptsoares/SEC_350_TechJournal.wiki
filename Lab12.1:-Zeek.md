@@ -34,5 +34,33 @@ save
 ```
 ## DNS + More Firewall
 Now we need to create a DNS entry that points zeek to MGMT IP, and another firewall rule to allow the network time protocol(NTP) on DMZ hosts.
+ 
+Navigate to mgmt02 and open up DNS Manager. Navigate to the domain, right-click, and create a new A record. Add the MGMT network IP for zeek and the hostname--make sure to create the associated PTR record, too. 
+ 
+The next step is to create a firewall rule to allow NTP for the DMZ (DMZ-to-WAN firewall). Return to edge01 and run the following:
+```
+configure
+```
+```
+set firewall name DMZ-to-WAN rule 20 action accept
+```
+```
+set firewall name DMZ-to-WAN rule 20 description "Allow NTP on DMZ"
+```
+```
+set firewall name DMZ-to-WAN rule 20 source address 172.16.50.0/29
+```
+```
+set firewall name DMZ-to-WAN rule 20 port 123
+```
+```
+set firewall name DMZ-to-WAN rule 20 protocol udp
+```
+```
+commit
+```
+```
+save
+```
 
 # Troubleshooting
