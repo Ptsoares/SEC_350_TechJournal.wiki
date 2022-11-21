@@ -9,7 +9,7 @@ In order to configure `netplan` with two IPs, we need to change the formatting. 
 
 ![screenshot01_11_21_2022](https://user-images.githubusercontent.com/71037439/203098811-c958ef8f-0fd5-40d8-bad0-f232362f0c81.PNG)
 
-## Firewall rules
+## Firewall rule for install
 In order to install the necessary packages onto zeek, we need to open up the firewall temporarily. On edge01:
 ```
 configure
@@ -32,4 +32,7 @@ commit
 ```
 save
 ```
+## DNS + More Firewall
+Now we need to create a DNS entry that points zeek to MGMT IP, and another firewall rule to allow the network time protocol(NTP) on DMZ hosts.
+
 # Troubleshooting
