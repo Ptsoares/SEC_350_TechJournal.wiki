@@ -77,6 +77,35 @@ Verify it's working properly:
 ntpq -p
 ```
 You should see ntp in the list.
+## Allowing SSH from mgmt01 to Zeek
+On fw-mgmt we need to set up another firewall rule so that mgmt01 can SSH into Zeek.
+```
+configure
+```
+```
+set firewall name LAN-to-MGMT rule 45 action accept
+```
+```
+set firewall name LAN-to-MGMT rule 45 description "Allow MGMT01->SSH->Zeek"
+```
+```
+set firewall name LAN-to-MGMT rule 45 destination address 172.16.200.13
+```
+```
+set firewall name LAN-to-MGMT rule 45 destination port 22
+```
+```
+set firewall name LAN-to-MGMT rule 45 protocol tcp
+```
+```
+set firewall name LAN-to-MGMT rule 45 source address 172.16.150.10
+```
+```
+commit
+```
+```
+save
+```
 ## Installing Zeek
 
 # Troubleshooting
