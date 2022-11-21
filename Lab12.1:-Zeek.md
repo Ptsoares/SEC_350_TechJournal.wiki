@@ -1,5 +1,35 @@
 # Summary
 The goal of this lab is to configure Zeek on the DMZ and MGMT network for network monitoring purposes.
 # Helpful Commands & Instructions
+Start by changing the network adapters for the new box zeek to DMZ and MGMT, respectively. Keep in mind that you'll need to add a new network adapter in order to configure the second one. 
+ 
+After booting the machine, start by logging in with default credentials, and changing the password for the default user + adding a sudo user. Change the hostname to zeek-[YOURNAME], and then apply a `netplan` configuration that allows for two addresses. 
+## Netplan configuration
+In order to configure `netplan` with two IPs, we need to change the formatting. See the screenshot below that has two interfaces--checking the interface names with `ip a` is important to make sure that the config is correct. 
 
+![screenshot01_11_21_2022](https://user-images.githubusercontent.com/71037439/203098811-c958ef8f-0fd5-40d8-bad0-f232362f0c81.PNG)
+
+## Firewall rules
+In order to install the necessary packages onto zeek, we need to open up the firewall temporarily. On edge01:
+```
+configure
+```
+```
+set firewall name DMZ-to-WAN rule 15 action accept
+```
+```
+set firewall name DMZ-to-WAN rule 15 description "Allow zeek->internet"
+```
+```
+set firewall name DMZ-to-WAN rule 15 source address 172.16.50.3
+```
+```
+set firewall name DMZ-to-WAN rule 15 protocol tcp
+```
+```
+commit
+```
+```
+save
+```
 # Troubleshooting
