@@ -59,5 +59,24 @@ commit
 ```
 save
 ```
+## NTP
+Back on zeek, it's time to install ntp. 
+```
+sudo apt-get install ntp
+```
+The service needs to be enabled following installation so it starts up on boot:
+```
+systemctl enable ntp
+```
+Start the service:
+```
+systemctl start ntp
+```
+Verify it's working properly:
+```
+ntpq -p
+```
+You should see ntp in the list.
+## Installing Zeek
 
 # Troubleshooting
