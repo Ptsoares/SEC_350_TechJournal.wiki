@@ -86,10 +86,7 @@ configure
 set firewall name LAN-to-MGMT rule 45 action accept
 ```
 ```
-set firewall name LAN-to-MGMT rule 45 description "Allow MGMT01->SSH->Zeek"
-```
-```
-set firewall name LAN-to-MGMT rule 45 destination address 172.16.200.13
+set firewall name LAN-to-MGMT rule 45 description "Allow MGMT01->SSH->MGMT"
 ```
 ```
 set firewall name LAN-to-MGMT rule 45 destination port 22
