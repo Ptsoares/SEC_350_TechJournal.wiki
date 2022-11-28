@@ -103,6 +103,7 @@ commit
 ```
 save
 ```
+In the case of this lab, we needed to pivot through the firewall when SSH'ing into Zeek, because there are two different default gateways that are preventing SSH from mgmt01 to Zeek directly. By SSH'ing into edge01 first, then SSH'ing from there to Zeek, you can establish a terminal connection from within the mgmt01 box.
 ## Installing Zeek
 In this case, we're going to install Zeek in an unconventional way--it's going to be pulled from an openuse repository for xUbuntu. Note that this command is specific to the version of Ubuntu you're running (in this case I'm using xUbuntu_22.04):
 ```
