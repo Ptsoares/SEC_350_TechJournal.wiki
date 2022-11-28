@@ -104,5 +104,21 @@ commit
 save
 ```
 ## Installing Zeek
+In this case, we're going to install Zeek in an unconventional way--it's going to be pulled from an openuse repository for xUbuntu. Note that this command is specific to the version of Ubuntu you're running (in this case I'm using xUbuntu_22.04):
+```
+echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
+```
+```
+curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null
+```
+```
+sudo apt update
+```
+```
+sudo apt install zeek
+```
+### node.cfg
+
+### networks.cfg
 
 # Troubleshooting
