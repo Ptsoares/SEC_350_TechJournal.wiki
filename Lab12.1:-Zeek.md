@@ -110,7 +110,7 @@ In this case, we're going to install Zeek in an unconventional way--it's going t
 echo 'deb http://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/ /' | sudo tee /etc/apt/sources.list.d/security:zeek.list
 ```
 ```
-curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_22.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null
+curl -fsSL https://download.opensuse.org/repositories/security:/zeek/xUbuntu_22.04/Release.gpg | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/security_zeek.gpg > /dev/null
 ```
 ```
 sudo apt update
@@ -118,7 +118,11 @@ sudo apt update
 ```
 sudo apt install zeek
 ```
+Once the install is completed, you might be prompted with a Postfix configuration-- hit "Tab" and select "OK" then "Local only".
 ### node.cfg
+Open `/opt/zeek/etc/node.cfg` with a text editor of choice. You'll need to `sudo` in and comment out the standalone configuration example. We're going to build off of the example clustered configuration. When finished, it should look like this: 
+
+![screenshot02_11_28_2022](https://user-images.githubusercontent.com/71037439/204342085-93fba25d-2443-4ce6-b4a2-df64adc39bd1.PNG)
 
 ### networks.cfg
 
