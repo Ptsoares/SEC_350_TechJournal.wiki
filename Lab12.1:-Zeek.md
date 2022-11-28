@@ -128,5 +128,6 @@ Make sure to run `ip a` to confirm that the network interfaces have the correct 
 ### networks.cfg
 Open `/opt/zeek/etc/networks.cfg` with a text editor of choice. Delete the existing networks (written in CIDR notation) and replace with the two networks. When finished, it should look like this:
  
+![screenshot03_11_28_2022](https://user-images.githubusercontent.com/71037439/204342934-e0b12951-51b4-442f-8280-b0fdc9b0facd.PNG)
 
 # Troubleshooting
