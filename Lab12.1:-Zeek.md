@@ -123,7 +123,10 @@ Once the install is completed, you might be prompted with a Postfix configuratio
 Open `/opt/zeek/etc/node.cfg` with a text editor of choice. You'll need to `sudo` in and comment out the standalone configuration example. We're going to build off of the example clustered configuration. When finished, it should look like this: 
 
 ![screenshot02_11_28_2022](https://user-images.githubusercontent.com/71037439/204342085-93fba25d-2443-4ce6-b4a2-df64adc39bd1.PNG)
-
+ 
+Make sure to run `ip a` to confirm that the network interfaces have the correct names!
 ### networks.cfg
+Open `/opt/zeek/etc/networks.cfg` with a text editor of choice. Delete the existing networks (written in CIDR notation) and replace with the two networks. When finished, it should look like this:
+ 
 
 # Troubleshooting
