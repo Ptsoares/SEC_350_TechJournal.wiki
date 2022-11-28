@@ -134,5 +134,42 @@ Zeek in its current form is difficult to read--the following action will make it
 ```
 @load policy/tuning/json-logs.zeek
 ``` 
-Next, change the log rotation in `/opt/zeek/etc/zeekctl.cfg` so that to rotates every 86400 seconds
+Next, change the log rotation interval in `/opt/zeek/etc/zeekctl.cfg` so that to rotates every 86400 seconds. 
+### Adjusting root's PATH
+All of the following work should happen as the root user because this needs to be a secure workspace:
+ 
+Open `.profile` as root, and add the following line at the end of the file:
+```
+export PATH=$PATH:/opt/zeek/bin
+``` 
+The following were run to confirm that the path was adjusted:
+```
+pwd
+```
+This should return "/root"
+```
+tail -n 1 .profile
+```
+This should return the line you appended to the file.
+```
+source .profile
+```
+This should not return anything.
+```
+echo $PATH
+```
+This should show zeek in the path. 
+## Deploy the configuration with zeekctl
+On Zeek as root, run the following commands to deploy and check the status of the configuration:
+```
+zeekctl
+```
+```
+deploy
+```
+```
+status
+```
+## Zeek Local Logs
+**STOPPED HERE**
 # Troubleshooting
