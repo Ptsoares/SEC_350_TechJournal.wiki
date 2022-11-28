@@ -129,5 +129,10 @@ Make sure to run `ip a` to confirm that the network interfaces have the correct 
 Open `/opt/zeek/etc/networks.cfg` with a text editor of choice. Delete the existing networks (written in CIDR notation) and replace with the two networks. When finished, it should look like this:
  
 ![screenshot03_11_28_2022](https://user-images.githubusercontent.com/71037439/204342934-e0b12951-51b4-442f-8280-b0fdc9b0facd.PNG)
-
+### json logging and log rotation
+Zeek in its current form is difficult to read--the following action will make it easier to interpret logs effectively. Open `/opt/zeek/share/zeek/site/local.zeek` in a text editor and append the following:
+```
+@load policy/tuning/json-logs.zeek
+``` 
+Next, change the log rotation in `/opt/zeek/etc/zeekctl.cfg` so that to rotates every 86400 seconds
 # Troubleshooting
