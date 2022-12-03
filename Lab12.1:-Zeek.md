@@ -173,4 +173,6 @@ status
 ## Zeek Local Logs
 Navigate to `/opt/zeek/logs`. Remember that you need to be the root user to do so. From here, `ls` will provide you with a list of logs that you can use!
 # Troubleshooting
-The most important troubleshooting aspect to note in this lab is that because of the netplan configurations, you'll need to SSH to the firewall from mgmt01 before SSHing into zeek. (see the note above in the helpful commands and instructions section)
+The most important troubleshooting aspect to note in this lab is that because of the netplan configurations, you'll need to SSH to the firewall from mgmt01 before SSHing into zeek. (see the note above in the helpful commands and instructions section) 
+ 
+Additionally, in order to successfully browse the webserver, I needed to adjust the areas where the port was specified as 80 and change it to 443 so that it would accept HTTPS.
