@@ -8,7 +8,7 @@ Once this is downloaded, run `cmd` as an Administrator and navigate to the downl
 ```
 Sysmon64.exe -i -accepteula
 ```
-This will run the executable, install Sysmon, and accept the end-user license agreement (EULA). You should see that Sysmon was installed and started. If you navigate to "Windows Event Logs" in the search bar, you should be able to find the "Windows Logs" and the respective folders titled "Application" "Security" and "System".
+This will run the executable, install Sysmon, and accept the end-user license agreement (EULA). You should see that Sysmon was installed and started. If you navigate to "Windows Event Logs" in the search bar, you should be able to find the "Windows Logs" and the respective folders titled "Application" "Security" and "System". Also note that the Sysmon logs can be located in `C:\Windows\System32\winevt\Logs\`
 ## Generating a testing environment
 In the context of this lab, we're using PuTTY to test that Wazuh is picking up the Sysmon event logs that show PuTTY activity.
  
