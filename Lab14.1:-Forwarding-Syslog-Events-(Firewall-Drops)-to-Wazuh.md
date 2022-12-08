@@ -21,7 +21,7 @@ After this is complete, save and quit out of the config file. Restart rsyslog on
 ```
 sudo systemctl restart rsyslog
 ```
-
+## Configure firewall to allow 514/udp traffic to the **host server**
 # Problems and Troubleshooting 
 
 
